@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <rect width="800" height="600" fill="#fff"/>
+  <!-- Trim the blank edges of the square source while keeping all drawn marks. -->
+  <image href="lesson-dbscan.jpg" x="-14.3" y="-57" width="828.5" height="813.3" preserveAspectRatio="none"/>
+</svg>
