@@ -81,6 +81,7 @@
       const barHeight = Math.max(0, padding.top + plotHeight - barTop);
       context.fillStyle = category.color;
       context.fillRect(centerX - barWidth / 2, barTop, barWidth, barHeight);
+
       context.fillStyle = '#37231F';
       context.font = '700 14px Ubuntu, sans-serif';
       context.textAlign = 'center';
