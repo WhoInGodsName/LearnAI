@@ -36,10 +36,11 @@
     };
 
     if (shape === 'clusters') {
-      params.anchors = Array.from({ length: 3 }, () => ({
-        u: 0.16 + random() * 0.68,
-        offset: (random() - 0.5) * 460
-      })).sort((a, b) => a.u - b.u);
+      // Keep cluster centres apart so their connecting shape has room to turn smoothly.
+      params.anchors = [0.2, 0.5, 0.8].map((u) => ({
+        u: u + (random() - 0.5) * 0.08,
+        offset: (random() - 0.5) * 380
+      }));
     }
 
     const points = Array.from({ length: pointCount }, (_, index) => {
@@ -76,7 +77,8 @@
       const right = anchors[index + 1];
       if (u <= right.u) {
         const ratio = (u - left.u) / (right.u - left.u);
-        return left.offset + (right.offset - left.offset) * ratio;
+        const smoothRatio = ratio * ratio * (3 - 2 * ratio);
+        return left.offset + (right.offset - left.offset) * smoothRatio;
       }
     }
     return 0;
@@ -157,14 +159,14 @@
           let pull = 0;
           let totalPull = 0;
           screenPoints.forEach((point) => {
-            const dx = (x - point.x) / (compact ? 82 : 112);
-            const dy = (y - point.y) / (compact ? 92 : 125);
+            const dx = (x - point.x) / (compact ? 122 : 164);
+            const dy = (y - point.y) / (compact ? 125 : 160);
             const weight = Math.exp(-0.5 * (dx * dx + dy * dy));
             pull += (point.y - y) * weight;
             totalPull += weight;
           });
           if (totalPull > 0.015) {
-            const strength = Math.min(0.64, totalPull * 0.28);
+            const strength = Math.min(0.4, totalPull * 0.18);
             y += (pull / totalPull) * strength;
           }
 
