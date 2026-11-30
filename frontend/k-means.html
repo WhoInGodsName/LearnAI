@@ -14,6 +14,18 @@
     <link rel="stylesheet" href="style/kMeans.css">
     <script src="ML/KMeans.js" defer></script>
     <script src="nav.js" defer></script>
+
+    <!-- Add these scripts for the code window-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/linearRegression.css">
+    <link rel="stylesheet" href="style/python-code.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-python.min.js" defer></script>
+    <script src="ML/CopyCode.js" defer></script>
+
   </head>
   <body>
     <header class="site-header">
@@ -97,6 +109,21 @@
         <h3>How does the elbow graph help?</h3>
         <p>The elbow graph plots the within-cluster sum of squares (WCSS) for each value of K. WCSS measures how far points are from their assigned centres, so it always gets smaller as more clusters are added. Look for the bend where the improvement starts to level off: beyond that point, extra clusters explain much less.</p>
       </section>
+
+      <h1 id="naive-bayes-code-title">Code <span>K-Means Clustering</span> yourself!</h1>
+      <div class="nb-code-shell">
+        <div class="nb-code-toolbar">
+          <span>PYTHON · K-MEANS CLUSTERING</span>
+          <button class="nb-copy-code" id="copy-python-code" type="button" aria-label="Copy Python code">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+            <span id="copy-python-label" aria-live="polite">Copy code</span>
+          </button>
+          </div>
+          <pre class="nb-code-frame"><code class="language-python">
+            #adding some code here
+            </code>
+          </pre>
+      </div>
     </main>
   </body>
 </html>
