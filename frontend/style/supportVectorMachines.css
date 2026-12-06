@@ -1,0 +1,69 @@
+.svm-main .lesson-intro {
+  max-width: 50rem;
+}
+
+.svm-main .lesson-intro > p:last-child {
+  max-width: 43rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.svm-playground .graph-panel {
+  min-width: 0;
+}
+
+.svm-reference-frame {
+  display: grid;
+  min-height: 22rem;
+  place-items: center;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: .75rem;
+}
+
+.svm-reference-frame img {
+  display: block;
+  width: min(100%, 34rem);
+  max-height: 28rem;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.svm-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.svm-controls > .eyebrow {
+  margin: 0 0 .35rem;
+}
+
+.svm-controls h2 {
+  margin: 0;
+}
+
+.svm-controls > p:not(.eyebrow) {
+  margin: .75rem 0 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.svm-placeholder-note {
+  margin-top: auto;
+  padding: 1rem;
+  color: var(--color-text-muted);
+  background: var(--color-neutral);
+  border: 1px dashed var(--color-primary-soft);
+  border-radius: .65rem;
+  font-size: .9rem;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .svm-reference-frame {
+    min-height: 16rem;
+  }
+}

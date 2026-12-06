@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F3E0DC">
+    <meta name="description" content="A starter lesson page for exploring support vector machines and margins.">
+    <title>Success within the margins — TrialsAndErrors.Academy</title>
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/linearRegression.css">
+    <link rel="stylesheet" href="style/supportVectorMachines.css">
+    <script src="nav.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="index.html" aria-label="Trials and Errors Academy home">Trials<span>and</span><span class="logo-glitch" data-text="Errors">Errors</span>.academy</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <svg class="nav-icon nav-icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="nav-icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="books.html">Books</a>
+        <a href="ai-safety.html">AI Safety</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+
+    <main class="regression-main svm-main">
+      <a class="back-link" href="explore.html">← Back to explore</a>
+      <section class="lesson-intro">
+        <p class="eyebrow">Interactive lesson · Classification</p>
+        <h1>Success within the <span>margins</span></h1>
+        <p>Explore how a support vector machine separates two classes by finding a boundary with the widest margin.</p>
+      </section>
+
+      <section class="playground svm-playground" aria-label="Support vector machine lesson scaffold">
+        <div class="graph-panel">
+          <div class="graph-heading">
+            <div>
+              <p class="eyebrow">Support vector machine</p>
+              <h2>The separating boundary</h2>
+            </div>
+          </div>
+          <div class="svm-reference-frame">
+            <img src="images/lesson-svm.jpg" alt="Hand-drawn SVM illustration showing two classes, a separating line, and margins">
+          </div>
+        </div>
+
+        <aside class="controls-panel svm-controls" aria-label="SVM controls placeholder">
+          <p class="eyebrow">Tune the model</p>
+          <h2>Interactive demo scaffold</h2>
+          <p>The graph and controls for experimenting with support vectors and the margin can be added here.</p>
+          <div class="svm-placeholder-note">Model controls will go here</div>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
