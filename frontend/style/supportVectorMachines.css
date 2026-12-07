@@ -67,3 +67,125 @@
     min-height: 16rem;
   }
 }
+
+.svm-nested-playground {
+  margin-top: 1.5rem;
+}
+
+.svm-nested-chart-wrap {
+  height: clamp(310px, 42vw, 430px);
+}
+
+.svm-nested-legend {
+  display: flex;
+  min-height: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1rem;
+  color: var(--color-text-muted);
+  font-size: .78rem;
+}
+
+.svm-nested-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.svm-legend-dot {
+  display: inline-block;
+  width: .7rem;
+  height: .7rem;
+  border: 1px solid var(--color-primary-deep);
+  border-radius: 50%;
+}
+
+.svm-inner-dot { background: #4285F4; }
+.svm-outer-dot { background: #BC4639; }
+.svm-error-dot {
+  background: #fff;
+  border: 2px dashed var(--color-primary);
+}
+
+.svm-legend-line {
+  display: inline-block;
+  width: 1.15rem;
+  height: 3px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+.svm-nested-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.svm-nested-controls > .eyebrow {
+  margin: 0 0 .35rem;
+}
+
+.svm-nested-controls h2 {
+  margin: 0;
+}
+
+.svm-nested-controls .controls-hint {
+  margin: .7rem 0 .5rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.svm-nested-controls .range-control {
+  margin: 1.15rem 0 .5rem;
+}
+
+.svm-error-metrics {
+  display: grid;
+  gap: .55rem;
+  margin-top: 1.1rem;
+  padding: .9rem 1rem;
+  background: rgb(255 255 255 / 62%);
+  border: 1px solid var(--color-border);
+  border-radius: .65rem;
+}
+
+.svm-error-metrics div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-text-muted);
+  font-size: .9rem;
+}
+
+.svm-error-metrics strong {
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.svm-controls-note {
+  margin: .9rem 0 0;
+  color: var(--color-text-muted);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+.svm-nested-controls .reset-button {
+  align-self: flex-start;
+  margin-top: 1rem;
+}
+
+.svm-main > section > h2 {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 760px) {
+  .svm-nested-chart-wrap {
+    height: 350px;
+  }
+}
+
+@media (max-width: 420px) {
+  .svm-nested-chart-wrap {
+    height: 300px;
+  }
+}

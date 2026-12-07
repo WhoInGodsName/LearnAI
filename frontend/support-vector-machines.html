@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style/linearRegression.css">
     <link rel="stylesheet" href="style/supportVectorMachines.css">
+    <script src="ML/SupportVectorMachines.js" defer></script>
     <script src="nav.js" defer></script>
   </head>
   <body>
@@ -69,8 +70,54 @@
         error as much as possible.
       </p>
 
+      <section class="playground svm-nested-playground" aria-label="Interactive linear classifier on nested classes">
+        <div class="graph-panel">
+          <div class="graph-heading">
+            <div>
+              <p class="eyebrow">Linear classifier</p>
+              <h2>Try to split the nested classes</h2>
+            </div>
+            <output id="svm-equation" class="equation" aria-live="polite">y = 0.0x + 0.0</output>
+          </div>
+          <div class="chart-wrap svm-nested-chart-wrap">
+            <canvas id="svm-nested-chart" role="img" aria-label="Scatter plot showing an inner blue class surrounded by an outer red class and a movable linear boundary."></canvas>
+          </div>
+          <div class="svm-nested-legend" aria-label="Graph legend">
+            <span><i class="svm-legend-dot svm-inner-dot"></i>Inner class</span>
+            <span><i class="svm-legend-dot svm-outer-dot"></i>Surrounding class</span>
+            <span><i class="svm-legend-dot svm-error-dot"></i>Misclassified point</span>
+            <span><i class="svm-legend-line"></i>Linear boundary</span>
+          </div>
+        </div>
+
+        <aside class="controls-panel svm-nested-controls" aria-label="Linear boundary controls">
+          <p class="eyebrow">Move the hyperplane</p>
+          <h2>Adjust the line</h2>
+          <p class="controls-hint">The line predicts one class above it and the other below it.</p>
+
+          <label class="range-control" for="svm-slope">
+            <span class="range-label">Slope <em>m</em><output id="svm-slope-value" for="svm-slope">0.0</output></span>
+            <input id="svm-slope" type="range" min="-2" max="2" step="0.1" value="0">
+            <span class="range-ends"><span>−2</span><span>0</span><span>2</span></span>
+          </label>
+
+          <label class="range-control" for="svm-intercept">
+            <span class="range-label">Y-intercept <em>b</em><output id="svm-intercept-value" for="svm-intercept">0.0</output></span>
+            <input id="svm-intercept" type="range" min="-3" max="3" step="0.1" value="0">
+            <span class="range-ends"><span>−3</span><span>0</span><span>3</span></span>
+          </label>
+
+          <div class="svm-error-metrics" aria-live="polite">
+            <div><span>Misclassified</span><strong id="svm-errors">—</strong></div>
+            <div><span>Error rate</span><strong id="svm-error-rate">—</strong></div>
+          </div>
+          <p class="svm-controls-note">A straight line cannot enclose the inner class without also cutting through the surrounding class.</p>
+          <button class="reset-button" id="svm-reset" type="button">Reset line</button>
+        </aside>
+      </section>
+
       <h2>The Kernel Trick</h2>
-      <P></P>
+      <p>A kernel lets an SVM compare points as if they had been mapped into a higher-dimensional feature space. There, a flat hyperplane can separate the inner class from the surrounding class; back in this graph, that separation corresponds to a curved boundary.</p>
       </section>
     </main>
   </body>
