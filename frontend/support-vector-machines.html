@@ -14,6 +14,9 @@
     <link rel="stylesheet" href="style/supportVectorMachines.css">
     <script src="ML/SupportVectorMachines.js" defer></script>
     <script src="nav.js" defer></script>
+    <!-- Load MathJax -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="nav.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -115,9 +118,52 @@
           <button class="reset-button" id="svm-reset" type="button">Reset line</button>
         </aside>
       </section>
-
+      <p>As you can see, it is impossible to seperate the two classes from each other without large margins of error.  This is where something called the "Kernel Trick"
+        comes in to save the day!
+      </p>
       <h2>The Kernel Trick</h2>
-      <p>A kernel lets an SVM compare points as if they had been mapped into a higher-dimensional feature space. There, a flat hyperplane can separate the inner class from the surrounding class; back in this graph, that separation corresponds to a curved boundary.</p>
+      <p>Let’s look at the same data from the first interactive graph, but this time we’ll apply a kernel. 
+        Applying a kernel projects the data into a higher-dimensional space, where it may become linearly separable.
+        The interactive graph below shows the same data as shown in the previous graph being projected from 2 dimensions to 3 dimensions!
+        The "kernel" being used is \(z = x^2 + y^2\).  This means the 3rd dimension is "z" in this case and all points on this new axis are defined
+        by the equation of the kernel!  Move the slider on the interactive graph below to see visually how this works!
+      </p>
+
+      <section class="playground svm-kernel-playground" aria-label="Interactive kernel projection of the nested classes">
+        <div class="graph-panel">
+          <div class="graph-heading">
+            <div>
+              <p class="eyebrow">Kernel projection</p>
+              <h2>Lift the data into 3D</h2>
+            </div>
+            <output id="svm-kernel-equation" class="equation" aria-live="polite">z = 0</output>
+          </div>
+          <div class="chart-wrap svm-kernel-chart-wrap">
+            <canvas id="svm-kernel-chart" role="img" aria-label="The same nested classes from the graph above, projected into three dimensions as the slider moves."></canvas>
+          </div>
+          <div class="svm-nested-legend" aria-label="Graph legend">
+            <span><i class="svm-legend-dot svm-inner-dot"></i>Inner class</span>
+            <span><i class="svm-legend-dot svm-outer-dot"></i>Surrounding class</span>
+            <span><i class="svm-kernel-plane-key"></i>Linear separating plane</span>
+          </div>
+        </div>
+
+        <aside class="controls-panel svm-nested-controls" aria-label="Kernel projection control">
+          <p class="eyebrow">Apply the kernel</p>
+          <h2>Raise the dimension</h2>
+          <p class="controls-hint">Move the slider to lift each point according to its distance from the centre.</p>
+          <label class="range-control" for="svm-kernel-progress">
+            <span class="range-label">Projection <output id="svm-kernel-progress-value" for="svm-kernel-progress">0%</output></span>
+            <input id="svm-kernel-progress" type="range" min="0" max="100" step="1" value="0">
+            <span class="range-ends"><span>2D data</span><span>Full mapping</span></span>
+          </label>
+          <div class="svm-error-metrics svm-kernel-metrics" aria-live="polite">
+            <div><span>Mapping</span><strong id="svm-kernel-formula">z = 0</strong></div>
+            <div><span>Class gap</span><strong id="svm-kernel-gap">Not lifted yet</strong></div>
+          </div>
+          <p class="svm-controls-note">At full projection, the inner points sit at lower z values and the surrounding points sit higher. A flat plane between them can now separate the classes.</p>
+        </aside>
+      </section>
       </section>
     </main>
   </body>

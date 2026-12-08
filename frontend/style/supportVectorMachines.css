@@ -76,6 +76,10 @@
   height: clamp(310px, 42vw, 430px);
 }
 
+.svm-kernel-chart-wrap {
+  height: clamp(330px, 42vw, 430px);
+}
+
 .svm-nested-legend {
   display: flex;
   min-height: 2rem;
@@ -113,6 +117,15 @@
   height: 3px;
   background: var(--color-primary);
   border-radius: 2px;
+}
+
+.svm-kernel-plane-key {
+  display: inline-block;
+  width: .9rem;
+  height: .65rem;
+  background: rgb(92 32 24 / 10%);
+  border: 1px dashed rgb(92 32 24 / 70%);
+  transform: skewY(-20deg);
 }
 
 .svm-nested-controls {
@@ -179,13 +192,15 @@
 }
 
 @media (max-width: 760px) {
-  .svm-nested-chart-wrap {
+  .svm-nested-chart-wrap,
+  .svm-kernel-chart-wrap {
     height: 350px;
   }
 }
 
 @media (max-width: 420px) {
-  .svm-nested-chart-wrap {
+  .svm-nested-chart-wrap,
+  .svm-kernel-chart-wrap {
     height: 300px;
   }
 }

@@ -11,11 +11,21 @@
   const resetButton = document.querySelector('#svm-reset');
   if (!canvas || !context || !slopeSlider || !interceptSlider || !resetButton) return;
 
+  const kernelCanvas = document.querySelector('#svm-kernel-chart');
+  const kernelContext = kernelCanvas?.getContext('2d');
+  const kernelSlider = document.querySelector('#svm-kernel-progress');
+  const kernelProgressOutput = document.querySelector('#svm-kernel-progress-value');
+  const kernelEquationOutput = document.querySelector('#svm-kernel-equation');
+  const kernelFormulaOutput = document.querySelector('#svm-kernel-formula');
+  const kernelGapOutput = document.querySelector('#svm-kernel-gap');
+
   const pointCount = 28;
   const colors = { inner: '#4285F4', outer: '#BC4639', ink: '#5C2018' };
   const points = createNestedData();
   let width = 0;
   let height = 0;
+  let kernelWidth = 0;
+  let kernelHeight = 0;
 
   function createNestedData() {
     let seed = 24817;
@@ -155,6 +165,139 @@
     canvas.setAttribute('aria-label', `Nested classes with a linear boundary of slope ${slopeText} and y-intercept ${interceptText}; ${errors} of ${total} points are misclassified.`);
   }
 
+  function resizeKernel() {
+    if (!kernelCanvas || !kernelContext) return;
+    const rect = kernelCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    kernelWidth = rect.width;
+    kernelHeight = rect.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    kernelCanvas.width = Math.round(kernelWidth * dpr);
+    kernelCanvas.height = Math.round(kernelHeight * dpr);
+    kernelContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+    updateKernel();
+  }
+
+  function updateKernel() {
+    if (!kernelCanvas || !kernelContext || !kernelSlider) return;
+    const progress = Number(kernelSlider.value) / 100;
+    const view = progress * progress * (3 - 2 * progress);
+    const context = kernelContext;
+    const flatUnit = Math.min((kernelWidth - 64) / 7, (kernelHeight - 54) / 7);
+    const spaceUnit = Math.min((kernelWidth - 64) / 9.2, (kernelHeight - 50) / 12.3);
+    const centerX = kernelWidth * 0.5;
+    const flatCenterY = kernelHeight * 0.5;
+    const spaceBaseY = kernelHeight * 0.76;
+    const zScale = spaceUnit * 0.64;
+    const project = (x, y, z = 0) => {
+      const flat = { x: centerX + x * flatUnit, y: flatCenterY - y * flatUnit };
+      const space = {
+        x: centerX + (x - y) * spaceUnit * 0.65,
+        y: spaceBaseY - (x + y) * spaceUnit * 0.29 - z * zScale
+      };
+      return {
+        x: flat.x + (space.x - flat.x) * view,
+        y: flat.y + (space.y - flat.y) * view
+      };
+    };
+    const drawLine = (a, b, color, lineWidth = 1) => {
+      context.beginPath();
+      context.moveTo(a.x, a.y);
+      context.lineTo(b.x, b.y);
+      context.strokeStyle = color;
+      context.lineWidth = lineWidth;
+      context.stroke();
+    };
+
+    context.clearRect(0, 0, kernelWidth, kernelHeight);
+    context.save();
+    context.font = '11px Ubuntu, sans-serif';
+    context.fillStyle = '#64504C';
+    context.strokeStyle = '#E7C7C1';
+    context.lineWidth = 1;
+
+    // At zero, this is the original square 2D scatter plot. The grid tilts as the camera pulls back.
+    for (let tick = -3; tick <= 3; tick += 1) {
+      const verticalStart = project(tick, -3);
+      const verticalEnd = project(tick, 3);
+      const horizontalStart = project(-3, tick);
+      const horizontalEnd = project(3, tick);
+      const xTickPosition = project(tick, -3);
+      const yTickPosition = horizontalStart;
+      context.strokeStyle = tick === 0 ? '#B9A69C' : '#E7C7C1';
+      context.lineWidth = tick === 0 ? 1.5 : 1;
+      drawLine(verticalStart, verticalEnd, context.strokeStyle, context.lineWidth);
+      drawLine(horizontalStart, horizontalEnd, context.strokeStyle, context.lineWidth);
+
+      context.fillStyle = '#64504C';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillText(String(tick), xTickPosition.x, xTickPosition.y + (1 - view) * 15 + view * 11);
+      context.textAlign = 'right';
+      context.fillText(String(tick), yTickPosition.x - (1 - view) * 8 - view * 6, yTickPosition.y);
+    }
+
+    // A horizontal plane in the lifted space separates the low-radius and high-radius classes.
+    const threshold = ((1.08 ** 2) + (2.12 ** 2)) / 2 * progress;
+    if (progress > 0.015) {
+      const planeCorners = [project(-3, -3, threshold), project(3, -3, threshold), project(3, 3, threshold), project(-3, 3, threshold)];
+      context.beginPath();
+      context.moveTo(planeCorners[0].x, planeCorners[0].y);
+      planeCorners.slice(1).forEach((point) => context.lineTo(point.x, point.y));
+      context.closePath();
+      context.fillStyle = `rgba(92, 32, 24, ${0.09 * view})`;
+      context.fill();
+      context.strokeStyle = `rgba(92, 32, 24, ${0.48 * view})`;
+      context.setLineDash([5, 4]);
+      context.stroke();
+      context.setLineDash([]);
+    }
+
+    // Keep x and y axes visible, then reveal the z axis as the view becomes three-dimensional.
+    const origin = project(0, 0, 0);
+    drawLine(origin, project(3.35, 0, 0), '#5C2018', 1.8);
+    drawLine(origin, project(0, 3.35, 0), '#5C2018', 1.8);
+    context.save();
+    context.globalAlpha = view;
+    drawLine(origin, project(0, 0, 10), '#5C2018', 1.8);
+    context.fillStyle = '#64504C';
+    context.textAlign = 'left';
+    context.fillText('x', project(3.35, 0).x + 5, project(3.35, 0).y);
+    context.fillText('y', project(0, 3.35).x - 7, project(0, 3.35).y - 3);
+    context.fillText('z', project(0, 0, 10).x + 6, project(0, 0, 10).y);
+    context.restore();
+
+    points.forEach((point) => {
+      const z = progress * (point.x ** 2 + point.y ** 2);
+      const projected = project(point.x, point.y, z);
+      const radius = 5.4;
+      context.beginPath();
+      context.arc(projected.x, projected.y, radius, 0, Math.PI * 2);
+      context.fillStyle = colors[point.group];
+      context.fill();
+      context.strokeStyle = colors.ink;
+      context.lineWidth = 1.1;
+      context.stroke();
+    });
+    context.restore();
+
+    const percentage = Math.round(progress * 100);
+    const coefficient = progress.toFixed(2);
+    const formula = progress === 0 ? 'z = 0' : `z = ${coefficient}(x² + y²)`;
+    const gap = ((2.12 ** 2) - (1.08 ** 2)) * progress;
+    if (kernelProgressOutput) {
+      kernelProgressOutput.value = `${percentage}%`;
+      kernelProgressOutput.textContent = `${percentage}%`;
+    }
+    if (kernelEquationOutput) {
+      kernelEquationOutput.value = formula;
+      kernelEquationOutput.textContent = formula;
+    }
+    if (kernelFormulaOutput) kernelFormulaOutput.textContent = formula;
+    if (kernelGapOutput) kernelGapOutput.textContent = progress === 0 ? 'Not lifted yet' : `${gap.toFixed(2)} z units`;
+    kernelCanvas.setAttribute('aria-label', `The nested classes projected by z equals ${coefficient} times x squared plus y squared. Projection is ${percentage} percent.`);
+  }
+
   slopeSlider.addEventListener('input', update);
   interceptSlider.addEventListener('input', update);
   resetButton.addEventListener('click', () => {
@@ -166,4 +309,11 @@
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas.parentElement);
   else window.addEventListener('resize', resize);
   resize();
+
+  if (kernelCanvas && kernelContext && kernelSlider) {
+    kernelSlider.addEventListener('input', updateKernel);
+    if ('ResizeObserver' in window) new ResizeObserver(resizeKernel).observe(kernelCanvas.parentElement);
+    else window.addEventListener('resize', resizeKernel);
+    resizeKernel();
+  }
 })();
