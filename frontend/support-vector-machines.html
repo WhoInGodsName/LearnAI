@@ -218,7 +218,36 @@
           </button>
           </div>
           <pre class="nb-code-frame"><code class="language-python">
-            #adding some code here
+from sklearn import svm
+import matplotlib.pyplot as plt
+from sklearn.svm import SVC
+from sklearn.datasets import load_iris
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report
+)
+import pandas as pd
+
+iris = load_iris()
+
+X = pd.DataFrame(iris.data, columns=iris.feature_names)
+y = pd.Series(iris.target, name='species')
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.10, random_state=42, stratify=y)
+
+svm_model = make_pipeline(StandardScaler(), SVC(kernel="linear", C=0.2, max_iter=-1))
+svm_model.fit(X_train, y_train)
+
+y_pred = svm_model.predict(X_test)
+
+accuracy = accuracy_score(y_test, y_pred)
+print(f"Accuracy: {accuracy:.2%}")
+
+print("Report")
+print(classification_report(y_test, y_pred, target_names=iris.target_names))
             </code>
           </pre>
       </div>
