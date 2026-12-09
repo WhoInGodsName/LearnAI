@@ -1,4 +1,6 @@
 (() => {
+  const overviewCanvas = document.querySelector('#svm-overview-chart');
+  const overviewContext = overviewCanvas?.getContext('2d');
   const canvas = document.querySelector('#svm-nested-chart');
   const context = canvas?.getContext('2d');
   const slopeSlider = document.querySelector('#svm-slope');
@@ -26,6 +28,118 @@
   let height = 0;
   let kernelWidth = 0;
   let kernelHeight = 0;
+  let overviewWidth = 0;
+  let overviewHeight = 0;
+
+  const overviewPoints = [
+    { x: -2, y: -1.73, group: 'inner', support: true },
+    { x: 0, y: -0.63, group: 'inner', support: true },
+    { x: -3, y: -2.8, group: 'inner' },
+    { x: -2.5, y: -2.4, group: 'inner' },
+    { x: -1.5, y: -2.2, group: 'inner' },
+    { x: -0.8, y: -2.1, group: 'inner' },
+    { x: 0.8, y: -1.8, group: 'inner' },
+    { x: 1.7, y: -1.2, group: 'inner' },
+    { x: 2.6, y: -0.6, group: 'inner' },
+    { x: 3, y: -0.2, group: 'inner' },
+    { x: -2.8, y: -1.9, group: 'inner' },
+    { x: 2.9, y: -1.4, group: 'inner' },
+    { x: 0, y: 0.63, group: 'outer', support: true },
+    { x: 2, y: 1.73, group: 'outer', support: true },
+    { x: -3, y: -0.5, group: 'outer' },
+    { x: -2.6, y: 0.2, group: 'outer' },
+    { x: -1.7, y: 0.7, group: 'outer' },
+    { x: -0.8, y: 1.5, group: 'outer' },
+    { x: 0.8, y: 1.8, group: 'outer' },
+    { x: 1.6, y: 2.4, group: 'outer' },
+    { x: 2.5, y: 2.4, group: 'outer' },
+    { x: 3, y: 3, group: 'outer' },
+    { x: -2.9, y: 1.7, group: 'outer' },
+    { x: 2.8, y: 0.8, group: 'outer' }
+  ];
+
+  function resizeOverview() {
+    if (!overviewCanvas || !overviewContext) return;
+    const rect = overviewCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    overviewWidth = rect.width;
+    overviewHeight = rect.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    overviewCanvas.width = Math.round(overviewWidth * dpr);
+    overviewCanvas.height = Math.round(overviewHeight * dpr);
+    overviewContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawOverview();
+  }
+
+  function drawOverview() {
+    if (!overviewContext || !overviewWidth || !overviewHeight) return;
+    const context = overviewContext;
+    const min = -3.5;
+    const max = 3.5;
+    const padding = { left: 42, right: 14, top: 16, bottom: 30 };
+    const availableWidth = overviewWidth - padding.left - padding.right;
+    const availableHeight = overviewHeight - padding.top - padding.bottom;
+    const plotSize = Math.min(availableWidth, availableHeight);
+    const left = padding.left + (availableWidth - plotSize) / 2;
+    const top = padding.top + (availableHeight - plotSize) / 2;
+    const xFor = (x) => left + ((x - min) / (max - min)) * plotSize;
+    const yFor = (y) => top + ((max - y) / (max - min)) * plotSize;
+
+    context.clearRect(0, 0, overviewWidth, overviewHeight);
+    context.font = '11px Ubuntu, sans-serif';
+    context.textBaseline = 'middle';
+    for (let tick = -3; tick <= 3; tick += 1) {
+      const x = xFor(tick);
+      const y = yFor(tick);
+      context.strokeStyle = tick === 0 ? '#B9A69C' : '#E7C7C1';
+      context.lineWidth = tick === 0 ? 1.5 : 1;
+      context.beginPath(); context.moveTo(x, top); context.lineTo(x, top + plotSize); context.stroke();
+      context.beginPath(); context.moveTo(left, y); context.lineTo(left + plotSize, y); context.stroke();
+      context.fillStyle = '#64504C';
+      context.textAlign = 'center'; context.fillText(String(tick), x, top + plotSize + 15);
+      context.textAlign = 'right'; context.fillText(String(tick), left - 8, y);
+    }
+
+    const drawBoundary = (offset, color, lineWidth, dashed = false) => {
+      context.beginPath();
+      context.moveTo(xFor(min), yFor(0.55 * min + offset));
+      context.lineTo(xFor(max), yFor(0.55 * max + offset));
+      context.strokeStyle = color;
+      context.lineWidth = lineWidth;
+      context.setLineDash(dashed ? [7, 5] : []);
+      context.stroke();
+      context.setLineDash([]);
+    };
+
+    drawBoundary(-0.63, 'rgba(92, 32, 24, 0.7)', 1.7, true);
+    drawBoundary(0.63, 'rgba(92, 32, 24, 0.7)', 1.7, true);
+    context.save();
+    context.lineCap = 'round';
+    context.shadowColor = 'rgba(92, 32, 24, 0.25)';
+    context.shadowBlur = 4;
+    drawBoundary(0, colors.ink, 3.2);
+    context.restore();
+
+    overviewPoints.forEach((point) => {
+      const x = xFor(point.x);
+      const y = yFor(point.y);
+      const radius = 5.5;
+      if (point.support) {
+        context.beginPath();
+        context.arc(x, y, radius + 4, 0, Math.PI * 2);
+        context.strokeStyle = colors.ink;
+        context.lineWidth = 2;
+        context.stroke();
+      }
+      context.beginPath();
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fillStyle = colors[point.group];
+      context.fill();
+      context.strokeStyle = colors.ink;
+      context.lineWidth = 1.15;
+      context.stroke();
+    });
+  }
 
   function createNestedData() {
     let seed = 24817;
@@ -309,6 +423,12 @@
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas.parentElement);
   else window.addEventListener('resize', resize);
   resize();
+
+  if (overviewCanvas && overviewContext) {
+    if ('ResizeObserver' in window) new ResizeObserver(resizeOverview).observe(overviewCanvas.parentElement);
+    else window.addEventListener('resize', resizeOverview);
+    resizeOverview();
+  }
 
   if (kernelCanvas && kernelContext && kernelSlider) {
     kernelSlider.addEventListener('input', updateKernel);

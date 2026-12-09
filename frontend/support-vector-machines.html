@@ -44,24 +44,35 @@
           Let’s find out how!</p>
       </section>
 
-      <section class="playground svm-playground" aria-label="Support vector machine lesson scaffold">
+      <section class="playground svm-playground" aria-label="Support vector machine with support vectors highlighted">
         <div class="graph-panel">
           <div class="graph-heading">
             <div>
               <p class="eyebrow">Support vector machine</p>
-              <h2>The separating boundary</h2>
+              <h2>Find the widest margin</h2>
             </div>
           </div>
-          <div class="svm-reference-frame">
-            <img src="images/lesson-svm.jpg" alt="Hand-drawn SVM illustration showing two classes, a separating line, and margins">
+          <div class="chart-wrap svm-overview-chart-wrap">
+            <canvas id="svm-overview-chart" role="img" aria-label="Two linearly separable classes with a separating boundary, parallel margins and four highlighted support vectors."></canvas>
+          </div>
+          <div class="svm-nested-legend" aria-label="Graph legend">
+            <span><i class="svm-legend-dot svm-inner-dot"></i>Class −1</span>
+            <span><i class="svm-legend-dot svm-outer-dot"></i>Class +1</span>
+            <span><i class="svm-legend-line"></i>Decision boundary</span>
+            <span><i class="svm-margin-line-key"></i>Margin</span>
+            <span><i class="svm-support-key"><i></i></i>Support vector</span>
           </div>
         </div>
 
-        <aside class="controls-panel svm-controls" aria-label="SVM controls placeholder">
-          <p class="eyebrow">Tune the model</p>
-          <h2>Interactive demo scaffold</h2>
-          <p>The graph and controls for experimenting with support vectors and the margin can be added here.</p>
-          <div class="svm-placeholder-note">Model controls will go here</div>
+        <aside class="controls-panel svm-controls" aria-label="About the support vectors">
+          <p class="eyebrow">How an SVM chooses</p>
+          <h2>Closest points matter most</h2>
+          <p>The solid line separates the two classes. The dashed lines show the margin on either side.</p>
+          <div class="svm-error-metrics">
+            <div><span>Support vectors</span><strong>4 points</strong></div>
+            <div><span>Decision boundary</span><strong>y = 0.55x</strong></div>
+          </div>
+          <p class="svm-controls-note">The circled points sit closest to the boundary. They are the support vectors: moving them can change the position of the boundary and the width of the margin.</p>
         </aside>
       </section>
 
