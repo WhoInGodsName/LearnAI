@@ -298,7 +298,7 @@
     const view = progress * progress * (3 - 2 * progress);
     const context = kernelContext;
     const flatUnit = Math.min((kernelWidth - 64) / 7, (kernelHeight - 54) / 7);
-    const spaceUnit = Math.min((kernelWidth - 64) / 9.2, (kernelHeight - 50) / 12.3);
+    const spaceUnit = Math.min((kernelWidth - 64) / 9.2, (kernelHeight - 50) / 10.8);
     const centerX = kernelWidth * 0.5;
     const flatCenterY = kernelHeight * 0.5;
     const spaceBaseY = kernelHeight * 0.76;
