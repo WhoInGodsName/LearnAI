@@ -74,6 +74,7 @@
 .card-meta {
   display: flex;
   width: 100%;
+  min-height: 1.3rem;
   align-items: center;
   justify-content: space-between;
   gap: .75rem;

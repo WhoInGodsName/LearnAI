@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F3E0DC">
+    <meta name="description" content="An interactive lesson scaffold for exploring decision trees.">
+    <title>A path through decisions — TrialsAndErrors.Academy</title>
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/linearRegression.css">
+    <link rel="stylesheet" href="style/boilerplateLessons.css">
+    <script src="nav.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="index.html" aria-label="Trials and Errors Academy home">Trials<span>and</span><span class="logo-glitch" data-text="Errors">Errors</span>.academy</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <svg class="nav-icon nav-icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="nav-icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="books.html">Books</a>
+        <a href="ai-safety.html">AI Safety</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+
+    <main class="regression-main">
+      <a class="back-link" href="explore.html">← Back to explore</a>
+      <section class="lesson-intro">
+        <p class="eyebrow">Interactive lesson · Classification</p>
+        <h1>A path through <span>decisions</span></h1>
+        <p>A decision tree makes a prediction by asking a sequence of questions about the data.</p>
+      </section>
+
+      <section class="lesson-overview" aria-labelledby="decision-tree-overview">
+        <p class="eyebrow">The idea</p>
+        <h2 id="decision-tree-overview">What is a Decision Tree?</h2>
+        <p>Each branch represents a question about a feature. Follow the answers from the first split to a final outcome.</p>
+      </section>
+
+      <section class="playground" aria-label="Decision tree interactive lesson scaffold">
+        <div class="graph-panel">
+          <div class="graph-heading">
+            <div>
+              <p class="eyebrow">Your model</p>
+              <h2>Build the tree</h2>
+            </div>
+          </div>
+          <div class="chart-wrap lesson-placeholder" role="img" aria-label="Decision tree visualization area"></div>
+        </div>
+        <aside class="controls-panel">
+          <p class="eyebrow">Tune the model</p>
+          <h2>Try changing a split</h2>
+        </aside>
+      </section>
+
+      <section class="lesson-notes" aria-labelledby="decision-tree-notes">
+        <p class="eyebrow">Keep exploring</p>
+        <h2 id="decision-tree-notes">What should you notice?</h2>
+      </section>
+    </main>
+  </body>
+</html>
+

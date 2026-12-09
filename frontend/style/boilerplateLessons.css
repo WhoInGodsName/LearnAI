@@ -1,0 +1,34 @@
+.lesson-overview,
+.lesson-notes {
+  max-width: 52rem;
+  margin: 2.5rem 0;
+}
+
+.lesson-overview h2,
+.lesson-notes h2 {
+  margin: 0 0 .8rem;
+}
+
+.lesson-overview > .eyebrow,
+.lesson-notes > .eyebrow {
+  margin-bottom: .45rem;
+}
+
+.lesson-placeholder {
+  display: grid;
+  min-height: clamp(270px, 40vw, 420px);
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--color-text-muted);
+  background: var(--color-neutral);
+  border: 1px dashed var(--color-border);
+  border-radius: .75rem;
+  text-align: center;
+}
+
+.lesson-placeholder span {
+  max-width: 18rem;
+  padding: .8rem 1rem;
+  background: rgb(255 255 255 / 72%);
+  border-radius: .6rem;
+}
