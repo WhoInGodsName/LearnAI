@@ -54,7 +54,11 @@
           This process can be done multiple times to find the best clusters possible.</p>
 
         <h2>Bend the knee! (elbow)</h2>
-        <p>The K value can be found using the "elbow" method.  This is usful if the amount of classes is unknown, or not defined.</p>
+        <p>The K value can be found using the "elbow" method.  This is usful if the amount of classes is unknown, or not defined.
+          This is done by tracking how large the variance is between a clusters centroid and its closest point.  As the K value is increased, the variance decreases.  
+          Once the optimal K value is obtained for a particular dataset, the change in variance between K-values becomes negligible, creating a "elbow" on the variance vs K-value 
+          graph.  Try it out for yourself with the interactive graph below!
+        </p>
       </section>
 
       <section class="playground kmeans-playground" aria-label="Interactive K-means clustering and elbow graph">
