@@ -3,6 +3,8 @@
   const toggle = header?.querySelector('.nav-toggle');
   const nav = header?.querySelector('#site-nav');
   if (!header || !toggle || !nav) return;
+  if (header.dataset.navInitialized === 'true') return;
+  header.dataset.navInitialized = 'true';
 
   const mobileLayout = window.matchMedia('(max-width: 700px)');
   const closeMenu = () => {
