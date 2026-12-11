@@ -49,8 +49,9 @@
         <h1>Success within the <span>margins</span></h1>
         <p>Imagine you have two distinct groups on a 2D plane.  If you drew a linear line between the two groups and labelled one group as 
           “-1” and the other as “1”, you would have effectively made a model to classify both groupings.  How would you guarantee that the linear line is the best fit for the data provided?  
-          That was one of the main issues with simple linear classifiers that SVMs managed to solve.  
-          Let’s find out how!</p>
+          That was one of the main issues with simple linear classifiers that SVMs managed to solve.  This type of Support Vector Machine (SVM) is called a Support Vector Classifier! (SVC).
+          This page will also talk about how SVMs can be tailored to regression problems as well! These are called Support Vector Regressors (SVR).
+          Let’s find out how this amazing algorithm works, first by having a look at SVCs!</p>
       </section>
 
       <section class="playground svm-playground" aria-label="Support vector machine with support vectors highlighted">
@@ -251,7 +252,7 @@ print(classification_report(y_test, y_pred, target_names=iris.target_names))
       </div>
       <section>
         <h1><span>Beyond</span> Classification</h1>
-        <p>SVM's arent limited to classification problems!</p>
+        <p>SVM's arent limited to classification problems! Support Vector Machines that handle regression problems are called Support Vector Regressors (SVR)!</p>
       </section>
     </main>
   </body>
