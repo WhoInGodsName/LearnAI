@@ -32,3 +32,134 @@
   background: rgb(255 255 255 / 72%);
   border-radius: .6rem;
 }
+
+.decision-tree-chart-wrap {
+  width: 100%;
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.decision-tree-svg {
+  display: block;
+  width: 100%;
+  min-width: 34rem;
+  height: auto;
+  overflow: visible;
+}
+
+.tree-edge {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke .2s ease, stroke-width .2s ease;
+}
+
+.tree-edge.is-active {
+  stroke: var(--color-accent);
+  stroke-width: 5;
+}
+
+.tree-branch-label {
+  fill: var(--color-text-muted);
+  font: 700 13px Ubuntu, sans-serif;
+  text-anchor: middle;
+  transition: fill .2s ease;
+}
+
+.tree-branch-label.is-active {
+  fill: var(--color-accent);
+}
+
+.tree-node rect {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  stroke-width: 2;
+  transition: fill .2s ease, stroke .2s ease, filter .2s ease;
+}
+
+.tree-node text {
+  fill: var(--color-primary);
+  font: 700 15px Ubuntu, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.tree-node.is-active rect {
+  fill: #EAF1FE;
+  stroke: var(--color-accent);
+  filter: drop-shadow(0 3px 5px rgb(66 133 244 / 16%));
+}
+
+.tree-node.tree-leaf rect {
+  fill: var(--color-surface-muted);
+}
+
+.tree-node.tree-leaf.is-active rect {
+  fill: #FFF1D8;
+  stroke: var(--color-highlight);
+}
+
+.tree-prediction {
+  margin: .85rem 0 0;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.tree-controls-hint {
+  margin: .65rem 0 1.2rem;
+  color: var(--color-text-muted);
+  font-size: .92rem;
+}
+
+.decision-tree-controls label {
+  display: block;
+  margin: 1rem 0 .35rem;
+  color: var(--color-text);
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+.decision-tree-controls select {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: .55rem .75rem;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: .55rem;
+}
+
+.decision-tree-controls select:focus-visible {
+  outline: 3px solid rgb(66 133 244 / 35%);
+  outline-offset: 2px;
+}
+
+.tree-prediction-card {
+  display: grid;
+  gap: .25rem;
+  margin-top: 1.35rem;
+  padding: .9rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: .7rem;
+}
+
+.tree-prediction-card .eyebrow {
+  margin: 0;
+}
+
+.tree-prediction-card strong {
+  color: var(--color-accent);
+}
+
+@media (max-width: 700px) {
+  .decision-tree-playground {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .decision-tree-controls {
+    border-top: 1px solid var(--color-border);
+    border-left: 0;
+  }
+}

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="style/linearRegression.css">
     <link rel="stylesheet" href="style/boilerplateLessons.css">
     <script src="nav.js" defer></script>
+    <script src="ML/decisionTrees.js" defer></script>
 
     <!-- Add these scripts for the code window-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,8 +46,8 @@
     <main class="regression-main">
       <a class="back-link" href="explore.html">← Back to explore</a>
       <section class="lesson-intro">
-        <p class="eyebrow">Interactive lesson · Classification</p>
-        <h1>A path through <span>decisions</span></h1>
+        <p class="eyebrow">Classical Machine Learning · Decision Trees</p>
+        <h1>Data <span>does</span> grow on trees!</h1>
         <p>A decision tree makes a prediction by asking a sequence of questions about the data.</p>
       </section>
 
@@ -56,25 +57,103 @@
         <p>Each branch represents a question about a feature. Follow the answers from the first split to a final outcome.</p>
       </section>
 
-      <section class="playground" aria-label="Decision tree interactive lesson scaffold">
+      <section class="playground decision-tree-playground" aria-label="Interactive decision tree demo">
         <div class="graph-panel">
           <div class="graph-heading">
             <div>
               <p class="eyebrow">Your model</p>
-              <h2>Build the tree</h2>
+              <h2>Should we play outside?</h2>
             </div>
           </div>
-          <div class="chart-wrap lesson-placeholder" role="img" aria-label="Decision tree visualization area"></div>
+          <div class="decision-tree-chart-wrap">
+            <svg class="decision-tree-svg" id="decision-tree-chart" viewBox="0 0 720 380" role="img" aria-labelledby="tree-chart-title tree-chart-description">
+              <title id="tree-chart-title">A decision tree for deciding whether to play outside</title>
+              <desc id="tree-chart-description">Choose the weather, wind, and whether rain is clearing. The highlighted route leads to a play outside or stay inside prediction.</desc>
+
+              <path class="tree-edge" data-tree-path="sunny" d="M360 77 C315 104 245 112 175 143"/>
+              <path class="tree-edge" data-tree-path="overcast" d="M360 77 C360 104 360 113 360 143"/>
+              <path class="tree-edge" data-tree-path="rainy" d="M360 77 C405 104 475 112 545 143"/>
+              <path class="tree-edge" data-tree-path="sunny-windy-yes" d="M175 205 C160 237 126 251 115 286"/>
+              <path class="tree-edge" data-tree-path="sunny-windy-no" d="M175 205 C190 237 224 251 255 286"/>
+              <path class="tree-edge" data-tree-path="rainy-clearing-yes" d="M545 205 C530 237 496 251 465 286"/>
+              <path class="tree-edge" data-tree-path="rainy-clearing-no" d="M545 205 C560 237 594 251 625 286"/>
+
+              <text class="tree-branch-label" data-tree-path="sunny" x="258" y="112">Sunny</text>
+              <text class="tree-branch-label" data-tree-path="overcast" x="360" y="119">Overcast</text>
+              <text class="tree-branch-label" data-tree-path="rainy" x="462" y="112">Rainy</text>
+              <text class="tree-branch-label" data-tree-path="sunny-windy-yes" x="119" y="246">Yes</text>
+              <text class="tree-branch-label" data-tree-path="sunny-windy-no" x="224" y="246">No</text>
+              <text class="tree-branch-label" data-tree-path="rainy-clearing-yes" x="470" y="246">Yes</text>
+              <text class="tree-branch-label" data-tree-path="rainy-clearing-no" x="575" y="246">No</text>
+
+              <g class="tree-node is-active" data-tree-path="root">
+                <rect x="300" y="26" width="120" height="52" rx="14"/>
+                <text x="360" y="58">Weather?</text>
+              </g>
+              <g class="tree-node" data-tree-path="sunny">
+                <rect x="110" y="143" width="130" height="62" rx="14"/>
+                <text x="175" y="180">Windy?</text>
+              </g>
+              <g class="tree-node tree-leaf" data-tree-path="overcast">
+                <rect x="295" y="143" width="130" height="62" rx="14"/>
+                <text x="360" y="170"><tspan x="360">Play</tspan><tspan x="360" dy="18">outside</tspan></text>
+              </g>
+              <g class="tree-node" data-tree-path="rainy">
+                <rect x="480" y="143" width="130" height="62" rx="14"/>
+                <text x="545" y="170"><tspan x="545">Rain</tspan><tspan x="545" dy="18">clearing?</tspan></text>
+              </g>
+
+              <g class="tree-node tree-leaf" data-tree-path="sunny-windy-yes">
+                <rect x="40" y="286" width="150" height="62" rx="14"/>
+                <text x="115" y="323">Stay inside</text>
+              </g>
+              <g class="tree-node tree-leaf" data-tree-path="sunny-windy-no">
+                <rect x="180" y="286" width="150" height="62" rx="14"/>
+                <text x="255" y="313"><tspan x="255">Play</tspan><tspan x="255" dy="18">outside</tspan></text>
+              </g>
+              <g class="tree-node tree-leaf" data-tree-path="rainy-clearing-yes">
+                <rect x="390" y="286" width="150" height="62" rx="14"/>
+                <text x="465" y="313"><tspan x="465">Play</tspan><tspan x="465" dy="18">outside</tspan></text>
+              </g>
+              <g class="tree-node tree-leaf" data-tree-path="rainy-clearing-no">
+                <rect x="550" y="286" width="150" height="62" rx="14"/>
+                <text x="625" y="323">Stay inside</text>
+              </g>
+            </svg>
+          </div>
+          <p class="tree-prediction" id="tree-prediction" aria-live="polite">Prediction: Stay inside</p>
         </div>
-        <aside class="controls-panel">
+        <aside class="controls-panel decision-tree-controls" aria-label="Decision tree input controls">
           <p class="eyebrow">Tune the model</p>
-          <h2>Try changing a split</h2>
+          <h2>Choose the conditions</h2>
+          <p class="tree-controls-hint">Follow the highlighted branches to see how each answer leads to the prediction.</p>
+          <label for="tree-weather">Weather</label>
+          <select id="tree-weather">
+            <option value="sunny">Sunny</option>
+            <option value="overcast">Overcast</option>
+            <option value="rainy">Rainy</option>
+          </select>
+          <label for="tree-windy">Is it windy?</label>
+          <select id="tree-windy">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+          <label for="tree-clearing">Is the rain clearing?</label>
+          <select id="tree-clearing">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
+          <div class="tree-prediction-card" aria-live="polite">
+            <span class="eyebrow">The tree predicts</span>
+            <strong id="tree-prediction-control">Stay inside</strong>
+          </div>
         </aside>
       </section>
 
       <section class="lesson-notes" aria-labelledby="decision-tree-notes">
         <p class="eyebrow">Keep exploring</p>
         <h2 id="decision-tree-notes">What should you notice?</h2>
+        <p>Each answer follows a branch. The path ends at a leaf node, where the tree gives its prediction.</p>
       </section>
 
       <h1 id="naive-bayes-code-title">Code <span>Decision Trees</span> yourself!</h1>
