@@ -1,0 +1,194 @@
+.pca-playground {
+  --pca-blue: #4285F4;
+  --pca-brown: #5C2018;
+  --pca-rust: #BC4639;
+}
+
+.pca-chart-wrap {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.pca-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pca-stage-chip {
+  flex: 0 0 auto;
+  padding: .45rem .7rem;
+  color: var(--color-accent);
+  background: #EAF1FE;
+  border-radius: .45rem;
+  font-size: .82rem;
+  font-weight: 750;
+}
+
+.pca-grid,
+.pca-original-axes,
+.pca-projection-lines,
+.pca-components,
+.pca-score-ticks {
+  transition: opacity .12s linear;
+}
+
+.pca-grid path {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+  opacity: .68;
+}
+
+.pca-original-axes path {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.pca-original-axes text {
+  fill: var(--color-text-muted);
+  font: 12px Ubuntu, sans-serif;
+}
+
+.pca-pc1,
+.pca-pc2 {
+  stroke-linecap: round;
+}
+
+.pca-pc1 {
+  stroke: var(--pca-blue);
+  stroke-width: 4;
+}
+
+.pca-pc2 {
+  stroke: var(--pca-rust);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+
+.pca-axis-label {
+  font: 700 13px Ubuntu, sans-serif;
+}
+
+.pca-pc1-label {
+  fill: var(--color-accent);
+}
+
+.pca-pc2-label {
+  fill: var(--color-highlight);
+}
+
+.pca-projection-line {
+  stroke: var(--color-highlight);
+  stroke-dasharray: 4 5;
+  stroke-width: 1.8;
+}
+
+.pca-point {
+  fill: var(--pca-blue);
+  stroke: var(--pca-brown);
+  stroke-width: 2;
+}
+
+.pca-score-ticks {
+  opacity: 0;
+}
+
+.pca-score-ticks path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+}
+
+.pca-score-ticks text {
+  fill: var(--color-text-muted);
+  font: 11px Ubuntu, sans-serif;
+  text-anchor: middle;
+}
+
+.pca-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.1rem;
+  margin-top: -.25rem;
+  color: var(--color-text-muted);
+  font-size: .78rem;
+}
+
+.pca-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.pca-legend-dot {
+  width: .65rem;
+  height: .65rem;
+  background: var(--pca-blue);
+  border: 2px solid var(--pca-brown);
+  border-radius: 50%;
+}
+
+.pca-legend-line,
+.pca-legend-dash {
+  width: 1.1rem;
+  height: 0;
+  border-top: 3px solid var(--pca-blue);
+}
+
+.pca-legend-dash {
+  border-top: 2px dashed var(--color-highlight);
+}
+
+.pca-stage-description {
+  min-height: 3.2em;
+  margin: .7rem 0 0;
+  color: var(--color-text-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.pca-controls .controls-hint {
+  margin-bottom: 1.4rem;
+}
+
+.pca-controls .range-label {
+  flex-wrap: wrap;
+  margin-top: 1.4rem;
+}
+
+.pca-controls .range-label output {
+  margin-left: auto;
+}
+
+.pca-result {
+  display: grid;
+  gap: .2rem;
+  margin-top: 1.4rem;
+  padding: .9rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: .7rem;
+}
+
+.pca-result .eyebrow {
+  margin: 0;
+}
+
+.pca-result strong {
+  color: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .pca-playground {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pca-controls {
+    border-top: 1px solid var(--color-border);
+    border-left: 0;
+  }
+}
