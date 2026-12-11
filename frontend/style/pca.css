@@ -77,6 +77,11 @@
   fill: var(--color-accent);
 }
 
+.pca-final-axis-label {
+  fill: var(--color-accent);
+  opacity: 0;
+}
+
 .pca-pc2-label {
   fill: var(--color-highlight);
 }
@@ -104,6 +109,17 @@
 }
 
 .pca-score-ticks text {
+  fill: var(--color-text-muted);
+  font: 11px Ubuntu, sans-serif;
+  text-anchor: middle;
+}
+
+.pca-score-labels {
+  opacity: 0;
+  transition: opacity .12s linear;
+}
+
+.pca-score-labels text {
   fill: var(--color-text-muted);
   font: 11px Ubuntu, sans-serif;
   text-anchor: middle;

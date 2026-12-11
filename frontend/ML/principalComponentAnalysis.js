@@ -7,11 +7,15 @@
   const description = document.querySelector("#pca-stage-description");
   const pointsLayer = document.querySelector("#pca-points");
   const projectionLayer = document.querySelector("#pca-projection-lines");
+  const pc1Line = document.querySelector("#pca-pc1");
+  const pc1Label = document.querySelector("#pca-pc1-label");
+  const finalAxisLabel = document.querySelector("#pca-final-axis-label");
   const pc2Line = document.querySelector("#pca-pc2");
   const pc2Label = document.querySelector("#pca-pc2-label");
   const grid = document.querySelector("#pca-grid");
   const originalAxes = document.querySelector("#pca-original-axes");
   const scoreTicks = document.querySelector("#pca-score-ticks");
+  const scoreLabels = document.querySelector("#pca-score-labels");
 
   if (!slider || !pointsLayer || !projectionLayer) return;
 
@@ -34,7 +38,7 @@
     return element;
   }
 
-  samples.forEach(([score, residual], index) => {
+  samples.forEach(([score, residual]) => {
     const original = {
       x: center.x + score * pc1.x + residual * pc2.x,
       y: center.y + score * pc1.y + residual * pc2.y
@@ -72,23 +76,37 @@
 
   function updateAnimation() {
     const progress = Number(slider.value) / 100;
-    const projectionAmount = smooth(0.5, 0.84, progress);
+    const projectionAmount = smooth(0.5, 0.82, progress);
+    const rotationAmount = smooth(0.78, 0.99, progress);
+    const rotationDegrees = 27.85 * rotationAmount;
     const componentOneOpacity = smooth(0.1, 0.28, progress);
     const componentTwoOpacity = smooth(0.3, 0.48, progress) * (1 - smooth(0.68, 0.91, progress));
     const stemOpacity = smooth(0.43, 0.57, progress) * (1 - smooth(0.81, 0.94, progress));
     const originalContextOpacity = 1 - smooth(0.7, 0.96, progress);
 
     pointElements.forEach(({ point, original, projected }) => {
-      point.setAttribute("cx", original.x + (projected.x - original.x) * projectionAmount);
-      point.setAttribute("cy", original.y + (projected.y - original.y) * projectionAmount);
+      const projectedX = original.x + (projected.x - original.x) * projectionAmount;
+      const projectedY = original.y + (projected.y - original.y) * projectionAmount;
+      const offsetX = projectedX - center.x;
+      const offsetY = projectedY - center.y;
+      const radians = rotationDegrees * Math.PI / 180;
+      const rotatedX = center.x + offsetX * Math.cos(radians) - offsetY * Math.sin(radians);
+      const rotatedY = center.y + offsetX * Math.sin(radians) + offsetY * Math.cos(radians);
+      point.setAttribute("cx", rotatedX);
+      point.setAttribute("cy", rotatedY);
     });
     projectionLayer.style.opacity = stemOpacity;
-    document.querySelector("#pca-pc1").style.opacity = componentOneOpacity;
+    pc1Line.style.opacity = componentOneOpacity;
+    pc1Line.setAttribute("transform", `rotate(${rotationDegrees} ${center.x} ${center.y})`);
+    pc1Label.style.opacity = componentOneOpacity * (1 - rotationAmount);
+    finalAxisLabel.style.opacity = rotationAmount;
     pc2Line.style.opacity = componentTwoOpacity;
     pc2Label.style.opacity = componentTwoOpacity;
     grid.style.opacity = originalContextOpacity;
     originalAxes.style.opacity = originalContextOpacity;
     scoreTicks.style.opacity = smooth(0.78, 0.96, progress);
+    scoreTicks.setAttribute("transform", `rotate(${rotationDegrees - 27.85} ${center.x} ${center.y})`);
+    scoreLabels.style.opacity = smooth(0.9, 0.99, progress);
 
     let title;
     let explanation;
@@ -101,12 +119,15 @@
     } else if (progress < 0.57) {
       title = "Finding PC2";
       explanation = "PC2 is perpendicular to PC1 and captures the next largest remaining variation.";
-    } else if (progress < 0.9) {
+    } else if (progress < 0.82) {
       title = "Projecting onto PC1";
       explanation = "Watch each point move perpendicularly onto PC1. The dashed segments show the variation discarded by this projection.";
+    } else if (progress < 0.96) {
+      title = "Aligning PC1 to the X-axis";
+      explanation = "The projected points and PC1 rotate together until the component lies horizontally, ready to act as the new X-axis.";
     } else {
       title = "1D projection";
-      explanation = "Each point is now represented by one value: its score, or position, along PC1.";
+      explanation = "PC1 now lies on the horizontal X-axis. Each point's horizontal position is its single score on this component.";
     }
 
     if (progressValue) progressValue.value = `${Math.round(progress * 100)}%`;
