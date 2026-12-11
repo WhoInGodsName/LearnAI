@@ -47,12 +47,13 @@
       <section class="lesson-intro">
         <p class="eyebrow">Classical Machine Learning · Support Vector Machines</p>
         <h1>Success within the <span>margins</span></h1>
-        <p>Imagine you have two distinct groups on a 2D plane.  If you drew a linear line between the two groups and labelled one group as 
+        
+      </section>
+      <p>Imagine you have two distinct groups on a 2D plane.  If you drew a linear line between the two groups and labelled one group as 
           “-1” and the other as “1”, you would have effectively made a model to classify both groupings.  How would you guarantee that the linear line is the best fit for the data provided?  
           That was one of the main issues with simple linear classifiers that SVMs managed to solve.  This type of Support Vector Machine (SVM) is called a Support Vector Classifier! (SVC).
           This page will also talk about how SVMs can be tailored to regression problems as well! These are called Support Vector Regressors (SVR).
           Let’s find out how this amazing algorithm works, first by having a look at SVCs!</p>
-      </section>
 
       <h1>Support Vector <span>Classifier</span></h1>
 
@@ -192,20 +193,7 @@
       </p>
 
       <h2>Whats the "trick"?</h2>
-      <p>
-        Imagine you have 200 points of data, each with 2 dimensions. That gives us
-        \(200 \times 2 = 400\) coordinate values. This is a relatively small dataset,
-        but what if 2 dimensions don’t allow the data to be linearly separable? The data
-        may need to be represented in a higher-dimensional space. Let’s say that, after
-        mapping the data into 4 dimensions, it becomes linearly separable. Explicitly
-        storing those transformed points would require \(200 \times 4 = 800\) coordinate
-        values. As the number of dimensions increases, the amount of data to process
-        can increase too. The kernel trick helps avoid explicitly calculating and
-        storing all those higher-dimensional coordinates. Instead, it uses a kernel
-        function to calculate the relationships between points as if they had been
-        mapped into that space. This can make the calculations more efficient while
-        still allowing the SVM to find a linear boundary there.
-      </p>
+      <p class="svm-kernel-explanation">Imagine you have 200 points of data, each with 2 dimensions. That gives us \(200 \times 2 = 400\) coordinate values. This is a relatively small dataset, but what if 2 dimensions don’t allow the data to be linearly separable? The data may need to be represented in a higher-dimensional space. Let’s say that, after mapping the data into 4 dimensions, it becomes linearly separable. Explicitly storing those transformed points would require \(200 \times 4 = 800\) coordinate values. As the number of dimensions increases, the amount of data to process can increase too. The kernel trick helps avoid explicitly calculating and storing all those higher-dimensional coordinates. Instead, it uses a kernel function to calculate the relationships between points as if they had been mapped into that space. This can make the calculations more efficient while still allowing the SVM to find a linear boundary there.</p>
 
       </section>
 

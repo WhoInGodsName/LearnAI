@@ -8,6 +8,11 @@
   line-height: 1.65;
 }
 
+.svm-kernel-explanation {
+  white-space: normal;
+  text-wrap: wrap;
+}
+
 .svm-playground .graph-panel {
   min-width: 0;
 }
