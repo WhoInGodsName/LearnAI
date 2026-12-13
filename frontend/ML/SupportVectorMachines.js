@@ -20,6 +20,13 @@
   const kernelEquationOutput = document.querySelector('#svm-kernel-equation');
   const kernelFormulaOutput = document.querySelector('#svm-kernel-formula');
   const kernelGapOutput = document.querySelector('#svm-kernel-gap');
+  const svrCanvas = document.querySelector('#svr-chart');
+  const svrContext = svrCanvas?.getContext('2d');
+  const svrSlider = document.querySelector('#svr-epsilon');
+  const svrEpsilonOutput = document.querySelector('#svr-epsilon-value');
+  const svrEquationOutput = document.querySelector('#svr-equation');
+  const svrSupportCount = document.querySelector('#svr-support-count');
+  const svrWithinCount = document.querySelector('#svr-within-count');
 
   const pointCount = 28;
   const colors = { inner: '#4285F4', outer: '#BC4639', ink: '#5C2018' };
@@ -30,6 +37,8 @@
   let kernelHeight = 0;
   let overviewWidth = 0;
   let overviewHeight = 0;
+  let svrWidth = 0;
+  let svrHeight = 0;
 
   const overviewPoints = [
     { x: -2, y: -1.73, group: 'inner', support: true },
@@ -56,6 +65,19 @@
     { x: 3, y: 3, group: 'outer' },
     { x: -2.9, y: 1.7, group: 'outer' },
     { x: 2.8, y: 0.8, group: 'outer' }
+  ];
+
+  const svrPoints = [
+    { x: -3.1, residual: -1.15 }, { x: -2.8, residual: -0.82 },
+    { x: -2.4, residual: -0.48 }, { x: -2.0, residual: 0.32 },
+    { x: -1.7, residual: 0.74 }, { x: -1.3, residual: -0.22 },
+    { x: -1.0, residual: 0.18 }, { x: -0.6, residual: 0.92 },
+    { x: -0.2, residual: -0.58 }, { x: 0.2, residual: 0.45 },
+    { x: 0.5, residual: 1.36 }, { x: 0.9, residual: -0.94 },
+    { x: 1.2, residual: 0.18 }, { x: 1.5, residual: 0.78 },
+    { x: 1.9, residual: -0.44 }, { x: 2.2, residual: 1.58 },
+    { x: 2.6, residual: -1.32 }, { x: 2.9, residual: 0.88 },
+    { x: 3.2, residual: 1.3 }
   ];
 
   function resizeOverview() {
@@ -139,6 +161,120 @@
       context.lineWidth = 1.15;
       context.stroke();
     });
+  }
+
+  function resizeSVR() {
+    if (!svrCanvas || !svrContext) return;
+    const rect = svrCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    svrWidth = rect.width;
+    svrHeight = rect.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    svrCanvas.width = Math.round(svrWidth * dpr);
+    svrCanvas.height = Math.round(svrHeight * dpr);
+    svrContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+    updateSVR();
+  }
+
+  function updateSVR() {
+    if (!svrCanvas || !svrContext || !svrSlider || !svrWidth || !svrHeight) return;
+    const epsilon = Number(svrSlider.value);
+    const context = svrContext;
+    const min = -3.5;
+    const max = 3.5;
+    const padding = { left: 42, right: 14, top: 16, bottom: 30 };
+    const availableWidth = svrWidth - padding.left - padding.right;
+    const availableHeight = svrHeight - padding.top - padding.bottom;
+    const plotSize = Math.min(availableWidth, availableHeight);
+    const left = padding.left + (availableWidth - plotSize) / 2;
+    const top = padding.top + (availableHeight - plotSize) / 2;
+    const xFor = (x) => left + ((x - min) / (max - min)) * plotSize;
+    const yFor = (y) => top + ((max - y) / (max - min)) * plotSize;
+    const model = (x) => 0.62 * x + 0.1;
+
+    context.clearRect(0, 0, svrWidth, svrHeight);
+    context.fillStyle = 'rgba(66, 133, 244, 0.12)';
+    context.beginPath();
+    context.moveTo(xFor(min), yFor(model(min) + epsilon));
+    context.lineTo(xFor(max), yFor(model(max) + epsilon));
+    context.lineTo(xFor(max), yFor(model(max) - epsilon));
+    context.lineTo(xFor(min), yFor(model(min) - epsilon));
+    context.closePath();
+    context.fill();
+
+    context.font = '11px Ubuntu, sans-serif';
+    context.textBaseline = 'middle';
+    for (let tick = -3; tick <= 3; tick += 1) {
+      const x = xFor(tick);
+      const y = yFor(tick);
+      context.strokeStyle = tick === 0 ? '#B9A69C' : '#E7C7C1';
+      context.lineWidth = tick === 0 ? 1.5 : 1;
+      context.beginPath(); context.moveTo(x, top); context.lineTo(x, top + plotSize); context.stroke();
+      context.beginPath(); context.moveTo(left, y); context.lineTo(left + plotSize, y); context.stroke();
+      context.fillStyle = '#64504C';
+      context.textAlign = 'center'; context.fillText(String(tick), x, top + plotSize + 15);
+      context.textAlign = 'right'; context.fillText(String(tick), left - 8, y);
+    }
+
+    [-1, 1].forEach((side) => {
+      context.beginPath();
+      context.moveTo(xFor(min), yFor(model(min) + side * epsilon));
+      context.lineTo(xFor(max), yFor(model(max) + side * epsilon));
+      context.strokeStyle = 'rgba(31, 95, 201, 0.8)';
+      context.lineWidth = 1.7;
+      context.setLineDash([6, 5]);
+      context.stroke();
+      context.setLineDash([]);
+    });
+
+    context.save();
+    context.beginPath();
+    context.moveTo(xFor(min), yFor(model(min)));
+    context.lineTo(xFor(max), yFor(model(max)));
+    context.strokeStyle = colors.ink;
+    context.lineWidth = 3.2;
+    context.lineCap = 'round';
+    context.shadowColor = 'rgba(92, 32, 24, 0.28)';
+    context.shadowBlur = 4;
+    context.stroke();
+    context.restore();
+
+    let supportCount = 0;
+    svrPoints.forEach((point) => {
+      const predicted = model(point.x);
+      const y = predicted + point.residual;
+      const isSupport = Math.abs(point.residual) >= epsilon;
+      if (isSupport) {
+        supportCount += 1;
+        context.beginPath();
+        context.arc(xFor(point.x), yFor(y), 9, 0, Math.PI * 2);
+        context.strokeStyle = colors.ink;
+        context.lineWidth = 2;
+        context.stroke();
+      }
+      context.beginPath();
+      context.arc(xFor(point.x), yFor(y), 5.3, 0, Math.PI * 2);
+      context.fillStyle = colors.inner;
+      context.fill();
+      context.strokeStyle = colors.ink;
+      context.lineWidth = 1.1;
+      context.stroke();
+    });
+
+    const withinCount = svrPoints.length - supportCount;
+    const epsilonText = epsilon.toFixed(1);
+    if (svrEpsilonOutput) {
+      svrEpsilonOutput.value = epsilonText;
+      svrEpsilonOutput.textContent = epsilonText;
+    }
+    if (svrEquationOutput) {
+      const equation = `y = 0.62x + 0.1 · ε = ${epsilonText}`;
+      svrEquationOutput.value = equation;
+      svrEquationOutput.textContent = equation;
+    }
+    if (svrSupportCount) svrSupportCount.textContent = `${supportCount} / ${svrPoints.length}`;
+    if (svrWithinCount) svrWithinCount.textContent = `${withinCount} / ${svrPoints.length}`;
+    svrCanvas.setAttribute('aria-label', `Support vector regression with epsilon ${epsilonText}; ${supportCount} of ${svrPoints.length} points lie on or outside the epsilon tube and are highlighted as support vectors.`);
   }
 
   function createNestedData() {
@@ -435,5 +571,12 @@
     if ('ResizeObserver' in window) new ResizeObserver(resizeKernel).observe(kernelCanvas.parentElement);
     else window.addEventListener('resize', resizeKernel);
     resizeKernel();
+  }
+
+  if (svrCanvas && svrContext && svrSlider) {
+    svrSlider.addEventListener('input', updateSVR);
+    if ('ResizeObserver' in window) new ResizeObserver(resizeSVR).observe(svrCanvas.parentElement);
+    else window.addEventListener('resize', resizeSVR);
+    resizeSVR();
   }
 })();

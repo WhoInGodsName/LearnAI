@@ -243,7 +243,42 @@ print(classification_report(y_test, y_pred, target_names=iris.target_names))
         <h1><span>Beyond</span> Classification</h1>
         <p>SVM's arent limited to classification problems! Support Vector Machines that handle regression problems are called Support Vector Regressors (SVR)!
           This method uses support vectors just as the classification version does, but instead of seperating classes, it tries to fit a model to a trend (hence regression).
+          Non-linear kernels can be used for SVR if your data is complex!
         </p>
+        <section class="playground svm-playground svm-regression-playground" aria-label="Interactive support vector regression epsilon tube">
+          <div class="graph-panel">
+            <div class="graph-heading">
+              <div>
+                <p class="eyebrow">Support vector regression</p>
+                <h2>Fit a trend with an ε-tube</h2>
+              </div>
+            </div>
+            <div class="chart-wrap svm-svr-chart-wrap">
+              <canvas id="svr-chart" role="img" aria-label="Regression line with an epsilon insensitive tube. Highlighted support vectors sit on or outside the tube."></canvas>
+            </div>
+            <div class="svm-nested-legend" aria-label="Graph legend">
+              <span><i class="svm-legend-dot svm-inner-dot"></i>Observed data</span>
+              <span><i class="svm-legend-line"></i>Regression function</span>
+              <span><i class="svm-svr-tube-key"></i>ε-tube</span>
+              <span><i class="svm-support-key"><i></i></i>Support vector</span>
+            </div>
+          </div>
+          <aside class="controls-panel svm-nested-controls" aria-label="Support vector regression controls">
+            <p class="eyebrow">Tune the model</p>
+            <h2>Change ε</h2>
+            <p class="controls-hint">The tube marks errors the model is willing to tolerate. Points on or outside it are highlighted as support vectors.</p>
+            <label class="range-control" for="svr-epsilon">
+              <span class="range-label">Tube width <em>ε</em><output id="svr-epsilon-value" for="svr-epsilon">0.6</output></span>
+              <input id="svr-epsilon" type="range" min="0.1" max="1.6" step="0.1" value="0.6">
+              <span class="range-ends"><span>0.1</span><span>1.6</span></span>
+            </label>
+            <div class="svm-error-metrics" aria-live="polite">
+              <div><span>Support vectors</span><strong id="svr-support-count">—</strong></div>
+              <div><span>Points within tube</span><strong id="svr-within-count">—</strong></div>
+            </div>
+            <p class="svm-controls-note">Widening the tube changes which points constrain the regression function. In a trained SVR, the function is optimized along with ε.</p>
+          </aside>
+        </section>
       </section>
     </main>
   </body>

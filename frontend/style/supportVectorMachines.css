@@ -13,6 +13,30 @@
   text-wrap: wrap;
 }
 
+.svm-regression-playground {
+  margin-top: 1.5rem;
+}
+
+.svm-regression-playground .equation {
+  max-width: 13rem;
+  white-space: normal;
+  text-align: center;
+  font-size: .78rem;
+}
+
+.svm-svr-chart-wrap {
+  height: clamp(300px, 38vw, 400px);
+}
+
+.svm-svr-tube-key {
+  display: inline-block;
+  width: 1.15rem;
+  height: .65rem;
+  background: rgb(66 133 244 / 12%);
+  border-top: 2px dashed rgb(31 95 201 / 80%);
+  border-bottom: 2px dashed rgb(31 95 201 / 80%);
+}
+
 .svm-playground .graph-panel {
   min-width: 0;
 }
@@ -229,7 +253,8 @@
   }
 
   .svm-nested-chart-wrap,
-  .svm-kernel-chart-wrap {
+  .svm-kernel-chart-wrap,
+  .svm-svr-chart-wrap {
     height: 350px;
   }
 }
@@ -240,7 +265,8 @@
   }
 
   .svm-nested-chart-wrap,
-  .svm-kernel-chart-wrap {
+  .svm-kernel-chart-wrap,
+  .svm-svr-chart-wrap {
     height: 300px;
   }
 }
