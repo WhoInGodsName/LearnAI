@@ -60,7 +60,7 @@
         <div class="graph-panel">
           <div class="graph-heading">
             <div>
-              <p class="eyebrow">Support vector machine</p>
+              <p class="eyebrow">Graph 1 - Support vector machine</p>
               <h2>Find the widest margin</h2>
             </div>
           </div>
@@ -92,7 +92,7 @@
       <h1>A dimension <span>deeper</span></h1>
       <p>What if you had data that wasnt linearly seperable?  Usually without an algorithm such as DBSCAN, this wouldnt be possible to classify with a simple
         linear classifier.  Lucky for us, SVMs have a trick up their sleeves! <br/>
-        Imagine we have two classes we need to draw a hyperplane between (shown in graph 1).  Use the slider provided to try seperate the classes while minimizing
+        Imagine we have two classes we need to draw a hyperplane between (shown in graph 2).  Use the slider provided to try seperate the classes while minimizing
         error as much as possible.
       </p>
 
@@ -100,7 +100,7 @@
         <div class="graph-panel">
           <div class="graph-heading">
             <div>
-              <p class="eyebrow">Graph 1 - Linear classifier</p>
+              <p class="eyebrow">Graph 2 - Linear classifier</p>
               <h2>Try to split the nested classes</h2>
             </div>
             <output id="svm-equation" class="equation" aria-live="polite">y = 0.0x + 0.0</output>
@@ -156,7 +156,7 @@
         <div class="graph-panel">
           <div class="graph-heading">
             <div>
-              <p class="eyebrow">Graph 2 - Kernel projection</p>
+              <p class="eyebrow">Graph 3 - Kernel projection</p>
               <h2>Lift the data into 3D</h2>
             </div>
             <output id="svm-kernel-equation" class="equation" aria-live="polite">z = 0</output>
@@ -249,7 +249,7 @@ print(classification_report(y_test, y_pred, target_names=iris.target_names))
           <div class="graph-panel">
             <div class="graph-heading">
               <div>
-                <p class="eyebrow">Graph 3 - Support vector regression</p>
+                <p class="eyebrow">Graph 4 - Support vector regression</p>
                 <h2>Fit a trend with an ε-tube</h2>
               </div>
             </div>
