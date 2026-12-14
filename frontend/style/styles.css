@@ -205,6 +205,31 @@ p {
   font-size: 1.05rem;
 }
 
+blockquote.safety-quote {
+  max-width: 54rem;
+  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+  padding: 0 clamp(.5rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.safety-quote p {
+  margin: 0;
+  color: #222;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.04em;
+}
+
+.safety-quote cite {
+  display: block;
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: .95rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
 /* Cards for lessons, examples, and algorithm visualisations */
 .card,
 .lesson-card,
