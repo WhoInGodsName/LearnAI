@@ -63,9 +63,34 @@
   let progress = Number(slider.value);
   let selectedFilter = filterSelect?.value || "gaussian";
 
-  function median(values) {
-    values.sort((a, b) => a - b);
-    return values[Math.floor(values.length / 2)];
+  function selectMiddle(values) {
+    const target = Math.floor(values.length / 2);
+    let low = 0;
+    let high = values.length - 1;
+
+    while (low < high) {
+      const pivot = values[Math.floor((low + high) / 2)];
+      let left = low;
+      let right = high;
+
+      while (left <= right) {
+        while (values[left] < pivot) left += 1;
+        while (values[right] > pivot) right -= 1;
+        if (left <= right) {
+          const value = values[left];
+          values[left] = values[right];
+          values[right] = value;
+          left += 1;
+          right -= 1;
+        }
+      }
+
+      if (target <= right) high = right;
+      else if (target >= left) low = left;
+      else break;
+    }
+
+    return values[target];
   }
 
   function makeFilteredPixels(source, width, height) {
@@ -80,7 +105,9 @@
         const pixelIndex = (y * width + x) * 4;
 
         if (selectedFilter === "median") {
-          medianChannels.forEach((channel) => { channel.length = 0; });
+          medianChannels[0].length = 0;
+          medianChannels[1].length = 0;
+          medianChannels[2].length = 0;
           for (let ky = -kernelRadius; ky <= kernelRadius; ky += 1) {
             for (let kx = -kernelRadius; kx <= kernelRadius; kx += 1) {
               const sampleX = Math.max(0, Math.min(width - 1, x + kx));
@@ -91,9 +118,9 @@
               medianChannels[2].push(src[sampleIndex + 2]);
             }
           }
-          dst[pixelIndex] = median(medianChannels[0]);
-          dst[pixelIndex + 1] = median(medianChannels[1]);
-          dst[pixelIndex + 2] = median(medianChannels[2]);
+          dst[pixelIndex] = selectMiddle(medianChannels[0]);
+          dst[pixelIndex + 1] = selectMiddle(medianChannels[1]);
+          dst[pixelIndex + 2] = selectMiddle(medianChannels[2]);
         } else {
           let red = 0;
           let green = 0;
