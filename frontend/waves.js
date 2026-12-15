@@ -9,6 +9,7 @@
   let height = 0;
   let dpr = 1;
   let frame = 0;
+  let canvasInView = true;
   const cycleDuration = 11000;
   const pointCount = 15;
   const shapeModes = ['linear', 'logistic', 'parabola', 'clusters'];
@@ -112,14 +113,16 @@
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = Math.max(window.innerHeight, 620);
+    dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.25 : 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cancelAnimationFrame(frame);
+    frame = 0;
     draw(performance.now());
   }
 
@@ -128,7 +131,8 @@
     const compact = width < 640;
     const centerY = compact ? height * 0.56 : height * 0.52;
     const amplitude = compact ? 28 : 43;
-    const count = compact ? 15 : 21;
+    const count = 7;
+    const sampleStep = compact ? 8 : 4;
     const speed = reduceMotion.matches ? 0 : time * 0.00022;
     const cloud = getDataCloud(time);
     const dataPoints = cloud.points;
@@ -188,7 +192,7 @@
 
       function strokeTrace(texture, offset, color, lineWidth) {
         ctx.beginPath();
-        for (let x = -20; x <= width + 20; x += 4) {
+        for (let x = -20; x <= width + 20; x += sampleStep) {
           const y = waveY(x, texture, offset);
           if (x === -20) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
@@ -198,21 +202,28 @@
         ctx.stroke();
       }
 
-      // A soft blue halo and offset under-stroke mimic the fuzzy edges of the sketches.
-      ctx.shadowColor = `rgba(66, 133, 244, ${opacity * 0.55})`;
-      ctx.shadowBlur = 3.2;
-      strokeTrace(1.25, 0.7, `rgba(66, 133, 244, ${opacity * 0.48})`, 5.2);
-      ctx.shadowBlur = 2;
-      strokeTrace(0.9, 0, `rgba(66, 133, 244, ${opacity})`, 2.8);
-      // A fine, darker blue trace adds a little dry-brush texture.
-      ctx.shadowBlur = 0;
-      strokeTrace(1.6, -0.25, `rgba(31, 95, 201, ${opacity * 0.22})`, 0.8);
+      if (compact) {
+        // Keep a little hand-drawn texture on phones without the costly multi-pass blur.
+        ctx.shadowBlur = 0;
+        strokeTrace(0.9, 0, `rgba(66, 133, 244, ${opacity})`, 2.8);
+        strokeTrace(1.6, -0.25, `rgba(31, 95, 201, ${opacity * 0.2})`, 0.8);
+      } else {
+        // A soft blue halo and offset under-stroke mimic the fuzzy edges of the sketches.
+        ctx.shadowColor = `rgba(66, 133, 244, ${opacity * 0.55})`;
+        ctx.shadowBlur = 3.2;
+        strokeTrace(1.25, 0.7, `rgba(66, 133, 244, ${opacity * 0.48})`, 5.2);
+        ctx.shadowBlur = 2;
+        strokeTrace(0.9, 0, `rgba(66, 133, 244, ${opacity})`, 2.8);
+        // A fine, darker blue trace adds a little dry-brush texture.
+        ctx.shadowBlur = 0;
+        strokeTrace(1.6, -0.25, `rgba(31, 95, 201, ${opacity * 0.22})`, 0.8);
+      }
     }
 
     // Draw larger, irregular blue observations with soft brown outlines like the reference.
     ctx.save();
     ctx.shadowColor = 'rgba(66, 133, 244, 0.42)';
-    ctx.shadowBlur = 5;
+    ctx.shadowBlur = compact ? 0 : 5;
     dataPoints.forEach((point, index) => {
       const { x, y } = screenPoints[index];
       const radius = (compact ? 6.8 : 8.5) + (index % 3) * 0.55;
@@ -231,14 +242,26 @@
       ctx.fill();
       ctx.strokeStyle = 'rgba(92, 32, 24, 0.76)';
       ctx.shadowColor = 'rgba(92, 32, 24, 0.45)';
-      ctx.shadowBlur = 3.2;
+      ctx.shadowBlur = compact ? 0 : 3.2;
       ctx.lineWidth = 2.2;
       ctx.stroke();
       ctx.shadowBlur = 0;
     });
     ctx.restore();
 
-    if (!reduceMotion.matches) frame = requestAnimationFrame(draw);
+    if (!reduceMotion.matches && canvasInView && document.visibilityState === 'visible') {
+      frame = requestAnimationFrame(draw);
+    }
+  }
+
+  function syncAnimation() {
+    const shouldAnimate = !reduceMotion.matches && canvasInView && document.visibilityState === 'visible';
+    if (!shouldAnimate) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else if (!frame) {
+      frame = requestAnimationFrame(draw);
+    }
   }
 
   window.addEventListener('resize', resize, { passive: true });
@@ -246,18 +269,25 @@
     pointer.x = event.clientX;
     pointer.y = event.clientY;
     pointer.active = true;
-    if (reduceMotion.matches) draw(performance.now());
+    if (reduceMotion.matches && canvasInView && document.visibilityState === 'visible') draw(performance.now());
   }, { passive: true });
   window.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
+  document.addEventListener('visibilitychange', syncAnimation);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      canvasInView = entry.isIntersecting;
+      syncAnimation();
+    }).observe(canvas);
+  }
   reduceMotion.addEventListener?.('change', () => {
     cancelAnimationFrame(frame);
+    frame = 0;
     animationStart = performance.now();
     cloudCycle = 0;
     modeStart = Math.floor(Math.random() * shapeModes.length);
     currentCloud = makeDataCloud(shapeModes[modeStart]);
     nextCloud = makeDataCloud(shapeModes[(modeStart + 1) % shapeModes.length]);
-    if (!reduceMotion.matches) draw(performance.now());
-    else draw(performance.now());
+    draw(performance.now());
   });
   resize();
 })();
