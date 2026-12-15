@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F3E0DC">
+    <meta name="description" content="Explore how a Gaussian filter blurs an image one region at a time.">
+    <title>Blurring the details — TrialsAndErrors.Academy</title>
+    <link rel="stylesheet" href="style/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/linearRegression.css">
+    <link rel="stylesheet" href="style/gaussianBlur.css">
+    <script src="nav.js" defer></script>
+    <script src="ML/gaussianBlur.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="index.html" aria-label="Trials and Errors Academy home">Trials<span>and</span><span class="logo-glitch" data-text="Errors">Errors</span>.academy</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <svg class="nav-icon nav-icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="nav-icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="books.html">Books</a>
+        <a href="ai-safety.html">AI Safety</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="regression-main gaussian-main">
+      <a class="back-link" href="explore.html">← Back to explore</a>
+      <section class="lesson-intro">
+        <p class="eyebrow">Computer Vision · Image filtering</p>
+        <h1>Blur the <span>details</span></h1>
+        <p>A Gaussian filter replaces each pixel with a weighted average of nearby pixels. Slide the filter across the image to see the blur build up as it passes.</p>
+      </section>
+
+      <section class="playground gaussian-playground" aria-label="Interactive Gaussian blur demonstration">
+        <div class="graph-panel">
+          <div class="graph-heading">
+            <div>
+              <p class="eyebrow">Watch the filter work</p>
+              <h2>Move the kernel across the image</h2>
+            </div>
+            <output class="equation gaussian-progress-chip" id="gaussian-progress-output" aria-live="polite">0% processed</output>
+          </div>
+
+          <div class="gaussian-image-stage" id="gaussian-image-stage" style="--sweep-x: 0%; --sweep-y: 0%">
+            <canvas id="gaussian-canvas" role="img" aria-label="A Gaussian kernel scans the image row by row, blurring pixels as it goes."></canvas>
+            <img class="gaussian-source-image" id="gaussian-source-image" src="images/gaussian-blur-example.jpg" alt="" aria-hidden="true">
+            <div class="gaussian-kernel-window" aria-hidden="true">
+              <div class="gaussian-kernel-grid">
+                <span>1</span><span>2</span><span>1</span>
+                <span>2</span><span>4</span><span>2</span>
+                <span>1</span><span>2</span><span>1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gaussian-image-legend" aria-label="Image key">
+            <span><i class="gaussian-sharp-key"></i>Not processed</span>
+            <span><i class="gaussian-blurred-key"></i>Processed pixels</span>
+          </div>
+          <p class="gaussian-stage-description" id="gaussian-stage-description" aria-live="polite">The image is sharp. Move the slider to let the Gaussian kernel pass across it.</p>
+        </div>
+
+        <aside class="controls-panel gaussian-controls" aria-label="Gaussian blur controls">
+          <p class="eyebrow">Apply the filter</p>
+          <h2>Slide to blur</h2>
+          <p class="controls-hint">The kernel scans each row. Pixels blur as the filter passes over them.</p>
+          <button class="gaussian-play-button" id="gaussian-play" type="button" aria-pressed="false">▶ Play filter</button>
+          <label class="range-control" for="gaussian-progress">
+            <span class="range-label">Scan progress <output id="gaussian-progress-value" for="gaussian-progress">0%</output></span>
+            <input id="gaussian-progress" type="range" min="0" max="100" step="1" value="0">
+            <span class="range-ends"><span>Start</span><span>Finish</span></span>
+          </label>
+          <div class="gaussian-kernel-note">
+            <strong>Why the weights?</strong>
+            <p>Pixels near the centre count more than pixels farther away. The weights add to 16, so dividing by 16 keeps the image brightness roughly the same.</p>
+          </div>
+          <button class="reset-button" id="gaussian-reset" type="button">Reset filter</button>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
