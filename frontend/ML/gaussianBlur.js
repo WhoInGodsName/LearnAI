@@ -4,7 +4,6 @@
   const canvas = document.querySelector("#gaussian-canvas");
   const image = document.querySelector("#gaussian-source-image");
   const filterSelect = document.querySelector("#gaussian-filter");
-  const kernelGrid = document.querySelector("#gaussian-kernel-grid");
   const progressOutput = document.querySelector("#gaussian-progress-value");
   const statusOutput = document.querySelector("#gaussian-progress-output");
   const description = document.querySelector("#gaussian-stage-description");
@@ -25,14 +24,11 @@
   const gaussianKernel = gaussianCoefficients.flatMap((rowWeight) =>
     gaussianCoefficients.map((columnWeight) => rowWeight * columnWeight)
   );
-  const emptyKernelLabels = Array(kernelSize * kernelSize).fill("");
   const filters = {
     gaussian: {
       name: "Gaussian blur",
       heading: "Slide to blur",
       kernel: gaussianKernel,
-      labels: emptyKernelLabels,
-      strengths: gaussianKernel.map((weight) => weight / 4900),
       noteTitle: "Why these weights?",
       note: "The 9×9 kernel gives the most weight to pixels near its centre and less to those farther away. Its weights add to 65,536, so dividing by that total keeps image brightness roughly the same.",
       description: "The Gaussian filter gives more weight to nearby pixels and less to pixels farther away.",
@@ -42,8 +38,6 @@
       name: "Mean blur",
       heading: "Smooth with a mean filter",
       kernel: Array(kernelSize * kernelSize).fill(1),
-      labels: emptyKernelLabels,
-      strengths: Array(kernelSize * kernelSize).fill(1),
       noteTitle: "Equal weights",
       note: "The mean filter gives all 81 pixels the same weight, then divides their total by 81. This creates a simple, even blur.",
       description: "The mean filter averages all 81 pixels in its 9×9 neighbourhood equally.",
@@ -53,8 +47,6 @@
       name: "Median blur",
       heading: "Smooth with a median filter",
       kernel: null,
-      labels: Array(kernelSize * kernelSize).fill("·"),
-      strengths: Array(kernelSize * kernelSize).fill(1),
       noteTitle: "A different kind of filter",
       note: "The median filter sorts the 81 neighbouring pixel values and uses the middle one. It can reduce small specks while preserving edges better than an average blur.",
       description: "The median filter sorts the 81 neighbouring values and selects the middle one instead of calculating a weighted average.",
@@ -133,18 +125,8 @@
     return result;
   }
 
-  function updateKernelDisplay() {
+  function updateFilterDisplay() {
     const filter = filters[selectedFilter];
-    if (kernelGrid) {
-      kernelGrid.style.gridTemplateColumns = `repeat(${kernelSize}, minmax(0, 1fr))`;
-      kernelGrid.style.gridTemplateRows = `repeat(${kernelSize}, minmax(0, 1fr))`;
-      kernelGrid.replaceChildren(...filter.labels.map((label, index) => {
-        const cell = document.createElement("span");
-        cell.textContent = label;
-        cell.style.opacity = String(.4 + .6 * (filter.strengths?.[index] ?? 1));
-        return cell;
-      }));
-    }
     if (heading) heading.textContent = filter.heading;
     if (filterDescription) filterDescription.textContent = filter.description;
     if (noteTitle) noteTitle.textContent = filter.noteTitle;
@@ -255,7 +237,7 @@
   filterSelect?.addEventListener("change", () => {
     stopAnimation();
     selectedFilter = filterSelect.value;
-    updateKernelDisplay();
+    updateFilterDisplay();
     if (sourcePixels) filteredPixels = makeFilteredPixels(sourcePixels, imageWidth, imageHeight);
     setProgress(0);
   });
@@ -270,7 +252,7 @@
     setProgress(0);
   });
 
-  updateKernelDisplay();
+  updateFilterDisplay();
   if (image.complete) prepareImage();
   else image.addEventListener("load", prepareImage, { once: true });
 })();

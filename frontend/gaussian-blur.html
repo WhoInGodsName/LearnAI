@@ -52,13 +52,7 @@
           <div class="gaussian-image-stage" id="gaussian-image-stage" style="--sweep-x: 0%; --sweep-y: 0%">
             <canvas id="gaussian-canvas" role="img" aria-label="The selected image filter scans the image row by row, processing pixels as it goes."></canvas>
             <img class="gaussian-source-image" id="gaussian-source-image" src="images/gaussian-blur-example.jpg" alt="" aria-hidden="true">
-            <div class="gaussian-kernel-window" aria-hidden="true">
-              <div class="gaussian-kernel-grid" id="gaussian-kernel-grid">
-                <span>1</span><span>2</span><span>1</span>
-                <span>2</span><span>4</span><span>2</span>
-                <span>1</span><span>2</span><span>1</span>
-              </div>
-            </div>
+            <span class="gaussian-scan-pointer" aria-hidden="true"></span>
           </div>
 
           <p class="gaussian-stage-description" id="gaussian-stage-description" aria-live="polite">The image is sharp. Move the slider to let the Gaussian kernel pass across it.</p>
