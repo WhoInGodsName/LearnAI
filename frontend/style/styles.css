@@ -115,9 +115,11 @@ h2 span { color: var(--color-highlight); }
 }
 
 .lesson-strip-window {
+  position: relative;
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
+  contain: paint;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
@@ -139,6 +141,8 @@ h2 span { color: var(--color-highlight); }
 
 .lesson-strip-track {
   animation: lesson-strip-scroll 75s linear infinite;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 
 .lesson-strip-group {
@@ -204,7 +208,7 @@ h2 span { color: var(--color-highlight); }
 }
 
 @keyframes lesson-strip-scroll {
-  to { transform: translateX(-50%); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -222,6 +226,44 @@ h2 span { color: var(--color-highlight); }
     width: min(calc(100% - 2rem), var(--content-width));
     padding: 1rem;
     border-radius: 1rem;
+    background: rgb(255 252 250 / 78%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .lesson-strip-track {
+    animation-duration: 105s;
+  }
+
+  .lesson-strip-window {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .lesson-strip-window::before,
+  .lesson-strip-window::after {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    width: 2rem;
+    content: "";
+    pointer-events: none;
+  }
+
+  .lesson-strip-window::before {
+    left: 0;
+    background: linear-gradient(90deg, #fbf0ec, transparent);
+  }
+
+  .lesson-strip-window::after {
+    right: 0;
+    background: linear-gradient(270deg, #fbf0ec, transparent);
+  }
+
+  .lesson-strip-window:focus-within::before,
+  .lesson-strip-window:focus-within::after {
+    display: none;
   }
 
   .lesson-strip-heading {
