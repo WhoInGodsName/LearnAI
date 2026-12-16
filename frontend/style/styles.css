@@ -204,9 +204,14 @@ h2 span { color: var(--color-highlight); }
   line-height: 1.3;
 }
 
-.lesson-strip-window:hover .lesson-strip-track,
-.lesson-strip-window:focus-within .lesson-strip-track {
+.lesson-strip-window:has(.lesson-preview-card:focus-visible) .lesson-strip-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lesson-strip-window:hover .lesson-strip-track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes lesson-strip-scroll {
@@ -215,7 +220,8 @@ h2 span { color: var(--color-highlight); }
 
 @media (prefers-reduced-motion: reduce) {
   .lesson-strip-track {
-    animation: none;
+    animation: none !important;
+    will-change: auto;
   }
 
   .lesson-strip-group[aria-hidden="true"] {
@@ -231,10 +237,6 @@ h2 span { color: var(--color-highlight); }
     background: rgb(255 252 250 / 78%);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-  }
-
-  .lesson-strip-track {
-    animation-duration: 105s;
   }
 
   .lesson-strip-window {
@@ -291,6 +293,12 @@ h2 span { color: var(--color-highlight); }
     overflow-x: auto;
     overflow-y: hidden;
     touch-action: pan-x;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .lesson-strip-track {
+    animation-duration: 140s;
   }
 }
 
