@@ -223,10 +223,6 @@ h2 span { color: var(--color-highlight); }
     animation: none !important;
     will-change: auto;
   }
-
-  .lesson-strip-group[aria-hidden="true"] {
-    display: none;
-  }
 }
 
 @media (max-width: 600px) {
