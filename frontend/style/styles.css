@@ -291,6 +291,7 @@ h2 span { color: var(--color-highlight); }
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: .75rem;
     touch-action: pan-x pan-y;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
@@ -323,6 +324,10 @@ h2 span { color: var(--color-highlight); }
   .lesson-preview-card {
     flex: 0 0 13rem;
     scroll-snap-align: start;
+  }
+
+  .lesson-preview-card:last-child {
+    scroll-snap-align: end;
   }
 
   .lesson-preview-category {
