@@ -137,6 +137,7 @@ h2 span { color: var(--color-highlight); }
 .lesson-strip-group {
   display: flex;
   width: max-content;
+  flex-shrink: 0;
 }
 
 .lesson-strip-track {
@@ -146,6 +147,7 @@ h2 span { color: var(--color-highlight); }
 }
 
 .lesson-strip-group {
+  flex: 0 0 auto;
   align-items: stretch;
   gap: 1rem;
   padding-right: 1rem;
@@ -236,6 +238,9 @@ h2 span { color: var(--color-highlight); }
   }
 
   .lesson-strip-window {
+    overflow-x: hidden;
+    overflow-y: hidden;
+    touch-action: pan-y;
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -278,6 +283,14 @@ h2 span { color: var(--color-highlight); }
 
   .lesson-preview-card {
     flex-basis: 13rem;
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .lesson-strip-window {
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
   }
 }
 
