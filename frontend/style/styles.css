@@ -286,10 +286,14 @@ h2 span { color: var(--color-highlight); }
 
 @media (hover: none) and (pointer: coarse) {
   .lesson-strip-window {
-    overflow: visible;
-    touch-action: pan-y;
-    -webkit-mask-image: none;
-    mask-image: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    touch-action: pan-x pan-y;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   }
 
   .lesson-strip-window::before,
@@ -298,19 +302,18 @@ h2 span { color: var(--color-highlight); }
   }
 
   .lesson-strip-track {
-    display: block;
-    width: 100%;
+    display: flex;
+    width: max-content;
     animation: none !important;
     transform: none;
     will-change: auto;
   }
 
   .lesson-strip-group:first-child {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    width: max-content;
     gap: .75rem;
-    padding: 0;
+    padding: 0 .75rem;
   }
 
   .lesson-strip-group[aria-hidden="true"] {
@@ -318,11 +321,8 @@ h2 span { color: var(--color-highlight); }
   }
 
   .lesson-preview-card {
-    flex: initial;
-  }
-
-  .lesson-preview-card:nth-child(n + 3) {
-    display: none;
+    flex: 0 0 13rem;
+    scroll-snap-align: start;
   }
 
   .lesson-preview-category {
@@ -333,20 +333,6 @@ h2 span { color: var(--color-highlight); }
   .lesson-preview-card strong {
     padding: 0 .65rem .75rem;
     font-size: .88rem;
-  }
-}
-
-@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
-  .lesson-strip-window {
-    overflow-x: auto;
-    overflow-y: hidden;
-    touch-action: pan-x;
-  }
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .lesson-strip-track {
-    animation-duration: 140s;
   }
 }
 
