@@ -284,6 +284,58 @@ h2 span { color: var(--color-highlight); }
   }
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .lesson-strip-window {
+    overflow: visible;
+    touch-action: pan-y;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .lesson-strip-window::before,
+  .lesson-strip-window::after {
+    display: none;
+  }
+
+  .lesson-strip-track {
+    display: block;
+    width: 100%;
+    animation: none !important;
+    transform: none;
+    will-change: auto;
+  }
+
+  .lesson-strip-group:first-child {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    padding: 0;
+  }
+
+  .lesson-strip-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .lesson-preview-card {
+    flex: initial;
+  }
+
+  .lesson-preview-card:nth-child(n + 3) {
+    display: none;
+  }
+
+  .lesson-preview-category {
+    margin: .6rem .65rem .2rem;
+    font-size: .58rem;
+  }
+
+  .lesson-preview-card strong {
+    padding: 0 .65rem .75rem;
+    font-size: .88rem;
+  }
+}
+
 @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
   .lesson-strip-window {
     overflow-x: auto;
