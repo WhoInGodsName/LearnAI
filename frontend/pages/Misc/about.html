@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#F3E0DC">
     <link rel="icon" type="image/jpeg" href="../../images/lesson-pca.jpeg">
-    <meta name="description" content="About this site.">
+    <meta name="description" content="About this site and its beginnings.">
     <title>About — TrialsAndErrors.Academy</title>
     <link rel="stylesheet" href="../../style/styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style/linearRegression.css">
+    <link rel="stylesheet" href="../../style/about-reader.css">
     <script src="../../nav.js" defer></script>
+    <script src="../../about-reader.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -29,11 +31,34 @@
       </nav>
     </header>
 
-    <main class="regression-main">
+    <main class="regression-main about-main">
       <a class="back-link" href="../../index.html">← Back to home</a>
       <section class="lesson-intro">
+        <p class="eyebrow">A little look back</p>
         <h1><span>About</span> Us</h1>
-        <h1><span>Contact</span> Us</h1>
+        <p>Trials and Errors Academy grew from an early interest in machine learning. This is the Class 12 independent project report that started it all.  This project, as can be 
+          observed, is a very rudimentary understanding of the topic.  It has a lot of the topics incorrect, as well as the formatting being abysmal.  It was important to me to show
+          where my interest started in the topic.  Though you may feel lost or confused now, you can make it!  We all started somewhere.
+        </p>
+      </section>
+
+      <section class="thesis-reader" aria-labelledby="reader-title">
+        <div class="reader-heading">
+          <div>
+            <h2 id="reader-title">What is machine learning and what is its potential?</h2>
+          </div>
+          <span class="reader-type">Class 12 project</span>
+        </div>
+        <figure class="reader-page">
+          <img id="thesis-page" src="../../images/thesis/page1.png" alt="Designed title page for the 2019 machine learning project report" fetchpriority="high">
+          <figcaption id="page-count" aria-live="polite">Page 1 of 19</figcaption>
+        </figure>
+        <div class="reader-controls" aria-label="Report page controls">
+          <button class="reader-button" id="previous-page" type="button" aria-label="Previous page" disabled><span aria-hidden="true">←</span> Previous</button>
+          <div class="reader-progress" aria-hidden="true"><span id="reader-progress-fill"></span></div>
+          <button class="reader-button" id="next-page" type="button" aria-label="Next page">Next <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="reader-hint">Use the arrows or your keyboard to turn pages.</p>
       </section>
     </main>
   </body>
