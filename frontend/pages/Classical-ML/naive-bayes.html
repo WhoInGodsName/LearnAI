@@ -45,6 +45,9 @@
       </section>
 
       <h1>What is a <span>Naive Bayes Classifier?</span></h1>
+      <p>Naive Bayes is a <strong>supervised</strong> Machine Learning model. 
+        In the example below, it trains off of emails that have already been labelled as spam or normal, 
+        then uses the words in a new email to estimate which class it belongs to.</p>
 
       <section class="playground naive-bayes-playground" aria-label="Naive Bayes email classification demo">
         <div class="graph-panel">
@@ -99,20 +102,19 @@
       </section>
 
       <section class="loss-explanation nb-explanation" aria-labelledby="naive-bayes-explanation">
-        <h2 id="naive-bayes-explanation">Naive Bayes Classification</h2>
-        <p>Naive Bayes is a <strong>supervised</strong> Machine Learning model. It learns from emails that have already been labelled as spam or normal, then uses the words in a new email to estimate which class it belongs to.</p>
+        
 
-        <h3>Learning from labelled emails</h3>
+        <h1><span>Learning</span> from labelled emails</h1>
         <p>The model looks at how often each word appears in spam emails and normal emails (using the bag of words method). It also learns the prior probability of each class: how common 
           spam and normal emails are in the examples it was given. In this demo the two classes start equally likely, so the prior probability for each is 50%.</p>
 
-        <h3>What is a bag of words?</h3>  
+        <h2>What is a <span>bag of words</span>?</h2>  
         <p>The Naive Bayes classifier uses the 'bag of words' method.  What does this mean?  The bag of words method is the method of counting the number of times a word
           appears (in this case in either the spam or normal emails) and adding it to a vector.  Each position in this vector correlates to a word that appears in the emails.  Each
           of the values at that particular index is the number of times that word appears.  This is one of the most rudimentary Natural Language Processing (NLP) methods.
         </p>
 
-        <h3>Calculating the probability</h3>
+        <h2>Calculating the <span>probability</span></h2>
         <p>When a new email arrives, the model starts with each class's prior probability. Then it considers each selected word and asks how likely that word is in 
           spam compared with normal email. These likelihoods are combined to estimate the probability of each 
           class: \( P(C \mid w_1,\ldots,w_n) \propto P(C)\prod_{i=1}^{n}P(w_i\mid C) \). The probabilities for spam and normal are normalised so they add up to 100%.</p>
@@ -120,7 +122,7 @@
         due to the fact that if just one of the words in a sample email has exactly zero instances in the bag of words provided, it would bring the sample's probability to zero for 
       the spam or normal classification (depending on what was being calculated).  Incrementing each word by 1 at the very start mitigates this issue.</p>
 
-        <h3>Why is it called “naive”?</h3>
+        <h2>Why is it called <span>“naive”</span>?</h2>
         <p>Naive Bayes makes the simplifying assumption that each word contributes independently once we know whether the email is spam or normal. In the real world, it's not so simple.  Words rely on each other to provide important context.
           Even though real-world language contains more nuance, keeping algorithms simple where possible is always preferred, such as in this particular case.
         </p>
