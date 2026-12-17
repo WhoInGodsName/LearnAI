@@ -36,6 +36,7 @@
 }
 
 .book-card {
+  position: relative;
   display: flex;
   min-width: 0;
   overflow: hidden;
@@ -49,6 +50,46 @@
   box-shadow: var(--shadow-card);
   cursor: pointer;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.book-badge {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  right: .65rem;
+  max-width: 8.25rem;
+  padding: .45rem .7rem;
+  color: #fff;
+  background: var(--color-accent);
+  border: 2px solid rgb(255 255 255 / 92%);
+  border-radius: 999px;
+  box-shadow: 0 0 .45rem rgb(66 133 244 / 62%), 0 .25rem .75rem rgb(31 95 201 / 28%);
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  transform: rotate(5deg);
+  pointer-events: none;
+}
+
+.book-card:hover .book-badge,
+.book-card:focus-visible .book-badge {
+  animation: beginner-badge-wiggle .48s ease-in-out;
+  box-shadow: 0 0 .8rem rgb(66 133 244 / 82%), 0 .3rem 1rem rgb(31 95 201 / 42%);
+}
+
+@keyframes beginner-badge-wiggle {
+  0%, 100% { transform: rotate(5deg) scale(1); }
+  25% { transform: rotate(1deg) scale(1.04); }
+  50% { transform: rotate(9deg) scale(1.04); }
+  75% { transform: rotate(3deg) scale(1.02); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-card:hover .book-badge,
+  .book-card:focus-visible .book-badge {
+    animation: none;
+  }
 }
 
 .book-card:hover {
