@@ -123,6 +123,11 @@
   font-size: .78rem;
 }
 
+.svm-overview-legend {
+  justify-content: center;
+  text-align: center;
+}
+
 .svm-nested-legend span {
   display: inline-flex;
   align-items: center;
@@ -168,6 +173,8 @@
 }
 
 .svm-support-key > i {
+  display: block;
+  flex: none;
   width: .45rem;
   height: .45rem;
   background: #4285F4;
