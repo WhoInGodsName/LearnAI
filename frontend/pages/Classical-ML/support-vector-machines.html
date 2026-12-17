@@ -46,7 +46,7 @@
       </section>
       <p>Imagine you have two distinct groups on a 2D plane.  If you drew a linear line between the two groups and labelled one group as 
           “-1” and the other as “1”, you would have effectively made a model to classify both groupings.  How would you guarantee that the linear line is the best fit for the data provided?  
-          That was one of the main issues with simple linear classifiers that SVMs managed to solve.  This type of Support Vector Machine (SVM) is called a Support Vector Classifier! (SVC).
+          That was one of the main issues with simple linear classifiers that SVMs managed to solve.  This type of Support Vector Machine (SVM) is called a Support Vector Classifier (SVC)!
           This page will also talk about how SVMs can be tailored to regression problems as well! These are called Support Vector Regressors (SVR).
           Let’s find out how this amazing algorithm works, first by having a look at SVCs!</p>
 
@@ -86,9 +86,9 @@
 
       <section>
       <h1>A dimension <span>deeper</span></h1>
-      <p>What if you had data that wasnt linearly seperable?  Usually without an algorithm such as DBSCAN, this wouldnt be possible to classify with a simple
+      <p>What if you had data that wasn't linearly separable?  Usually without an algorithm such as DBSCAN, this wouldn't be possible to classify with a simple
         linear classifier.  Lucky for us, SVMs have a trick up their sleeves! <br/>
-        Imagine we have two classes we need to draw a hyperplane between (shown in graph 2).  Use the slider provided to try seperate the classes while minimizing
+        Imagine we have two classes that we need to draw a hyperplane between (shown in graph 2).  Use the slider provided to try to separate the classes while minimising
         error as much as possible.
       </p>
 
@@ -137,7 +137,7 @@
           <button class="reset-button" id="svm-reset" type="button">Reset line</button>
         </aside>
       </section>
-      <p>As you can see, it is impossible to seperate the two classes from each other without large margins of error.  This is where something called the "Kernel Trick"
+      <p>As you can see, it is impossible to separate the two classes from each other without large margins of error.  This is where something called the "Kernel Trick"
         comes in to save the day!
       </p>
       <h2>The Kernel Trick</h2>
@@ -183,11 +183,11 @@
           <p class="svm-controls-note">At full projection, the inner points sit at lower z values and the surrounding points sit higher. A flat plane between them can now separate the classes.</p>
         </aside>
       </section>
-      <p>As you can observe the kernel we used made it that all data lying on the outer edges of the graph got "raised" up on the z-axis.  While the inner most 
-        data stayed low on the z-axis!  This allows for a hyperplane to be used to linearly seperate the data.  therefore creating our classifier!
+      <p>As you can observe, the kernel we used made it so that all data lying on the outer edges of the graph got "raised" up on the z-axis, while the innermost 
+        data stayed low on the z-axis!  This allows for a hyperplane to be used to linearly separate the data, therefore creating our classifier!
       </p>
 
-      <h2>Whats the "trick"?</h2>
+      <h2>What's the "trick"?</h2>
       <p class="svm-kernel-explanation">Imagine you have 200 points of data, each with 2 dimensions. That gives us \(200 \times 2 = 400\) coordinate values. This is a relatively small dataset, but what if 2 dimensions don’t allow the data to be linearly separable? The data may need to be represented in a higher-dimensional space. Let’s say that, after mapping the data into 4 dimensions, it becomes linearly separable. Explicitly storing those transformed points would require \(200 \times 4 = 800\) coordinate values. As the number of dimensions increases, the amount of data to process can increase too. The kernel trick helps avoid explicitly calculating and storing all those higher-dimensional coordinates. Instead, it uses a kernel function to calculate the relationships between points as if they had been mapped into that space. This can make the calculations more efficient while still allowing the SVM to find a linear boundary there.</p>
 
       </section>
@@ -237,8 +237,8 @@ print(classification_report(y_test, y_pred, target_names=iris.target_names))
       </div>
       <section>
         <h1><span>Beyond</span> Classification</h1>
-        <p>SVM's arent limited to classification problems! Support Vector Machines that handle regression problems are called Support Vector Regressors (SVR)!
-          This method uses support vectors just as the classification version does, but instead of seperating classes, it tries to fit a model to a trend (hence regression).
+        <p>SVMs aren't limited to classification problems! Support Vector Machines that handle regression problems are called Support Vector Regressors (SVR)!
+          This method uses support vectors just as the classification version does, but instead of separating classes, it tries to fit a model to a trend (hence regression).
           Non-linear kernels can be used for SVR if your data is complex!
         </p>
         <section class="playground svm-playground svm-regression-playground" aria-label="Interactive support vector regression epsilon tube">

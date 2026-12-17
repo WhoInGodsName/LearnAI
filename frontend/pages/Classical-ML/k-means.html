@@ -43,16 +43,15 @@
       <section class="lesson-intro">
         <p class="eyebrow">Classical Machine Learning · K-Means Clustering</p>
         <h1>Birds of the <span>same feather</span></h1>
-        <p>Imagine you have 3 different groups of candy placed on the table, each have been wrapped in the exact same colours
-          wrapping and have no discernable differences. Your task is to classify all the different groupings of candy.  How would you approach this mathematically? <br/>
-          The way K-Means Clustering approaches this problem is to to assign an abitrary K value (amount of clusters) then randomly place that amount of centroids. 
+        <p>Imagine you have 3 different groups of candy placed on the table, each has been wrapped in the exact same coloured wrapping and the groups have no discernible differences. Your task is to classify all the different groupings of candy.  How would you approach this mathematically? <br/>
+          The way K-Means Clustering approaches this problem is to assign an arbitrary K value (number of clusters) and then randomly place that number of centroids. 
           Once the centroids have been placed and the closest points assigned to those centroids, the centroid is recalculated to be the average of all the points assigned to it.
           This process can be done multiple times to find the best clusters possible.</p>
 
         <h2>Bend the knee! (elbow)</h2>
-        <p>The K value can be found using the "elbow" method.  This is usful if the amount of classes is unknown, or not defined.
-          This is done by tracking how large the variance is between a clusters centroid and its closest point.  As the K value is increased, the variance decreases.  
-          Once the optimal K value is obtained for a particular dataset, the change in variance between K-values becomes negligible, creating a "elbow" on the variance vs K-value 
+        <p>The K value can be found using the "elbow" method.  This is useful if the number of classes is unknown or not defined.
+          This is done by tracking how large the variance is between a cluster's centroid and its closest point.  As the K value is increased, the variance decreases.  
+          Once the optimal K value is obtained for a particular dataset, the change in variance between K-values becomes negligible, creating an "elbow" on the variance vs K-value 
           graph.  Try it out for yourself with the interactive graph below!
         </p>
       </section>
