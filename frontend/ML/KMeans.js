@@ -169,7 +169,7 @@
 
   function drawElbow() {
     const { width, height } = setupCanvas(elbow, elbowCtx);
-    const margin = { left: 44, right: 14, top: 18, bottom: 32 };
+    const margin = { left: 44, right: 14, top: 18, bottom: 40 };
     const plotW = width - margin.left - margin.right;
     const plotH = height - margin.top - margin.bottom;
     const values = Array.from(models, ([count, model]) => ({ count, wcss: model.wcss }));
@@ -187,7 +187,7 @@
     }
     for (let count = 1; count <= maxK; count += 1) {
       const x = px(count);
-      elbowCtx.textAlign = 'center'; elbowCtx.fillText(String(count), x, height - 14);
+      elbowCtx.textAlign = 'center'; elbowCtx.fillText(String(count), x, height - 26);
     }
     elbowCtx.beginPath();
     values.forEach((item, index) => index === 0 ? elbowCtx.moveTo(px(item.count), py(item.wcss)) : elbowCtx.lineTo(px(item.count), py(item.wcss)));
@@ -203,7 +203,7 @@
     elbowCtx.translate(12, margin.top + plotH / 2); elbowCtx.rotate(-Math.PI / 2);
     elbowCtx.textAlign = 'center'; elbowCtx.fillStyle = '#756b63'; elbowCtx.fillText('Within-cluster sum of squares', 0, 0);
     elbowCtx.restore();
-    elbowCtx.textAlign = 'center'; elbowCtx.fillStyle = '#756b63'; elbowCtx.fillText('Number of clusters (K)', margin.left + plotW / 2, height - 2);
+    elbowCtx.textAlign = 'center'; elbowCtx.fillStyle = '#756b63'; elbowCtx.fillText('Number of clusters (K)', margin.left + plotW / 2, height - 8);
   }
 
   function renderLegend(count) {

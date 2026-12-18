@@ -95,7 +95,28 @@
 }
 
 .kmeans-controls .range-ends {
+  position: relative;
+  display: block;
+  height: 1rem;
   font-size: .75rem;
+}
+
+.kmeans-controls .range-ends > span {
+  position: absolute;
+  top: 0;
+}
+
+.kmeans-controls .range-ends > span:first-child {
+  left: 0;
+}
+
+.kmeans-controls .range-ends > span:nth-child(2) {
+  left: calc(100% * 3 / 7);
+  transform: translateX(-50%);
+}
+
+.kmeans-controls .range-ends > span:last-child {
+  right: 0;
 }
 
 .kmeans-metric {
