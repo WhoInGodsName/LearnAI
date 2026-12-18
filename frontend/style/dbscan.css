@@ -86,8 +86,134 @@
   margin-top: 1.5rem;
 }
 
+.dbscan-math {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  background: rgb(255 252 250 / 62%);
+  border: 1px solid rgb(255 255 255 / 82%);
+  border-radius: 1.25rem;
+  box-shadow: 0 .8rem 2.4rem rgb(55 33 31 / 7%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dbscan-math-heading {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+}
+
+.dbscan-math-heading .eyebrow {
+  margin: 0 0 .5rem;
+}
+
+.dbscan-math-heading h2 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  letter-spacing: -.05em;
+}
+
+.dbscan-math-heading h2 span {
+  color: var(--color-highlight);
+}
+
+.dbscan-math-heading > p:last-child {
+  max-width: 43rem;
+  margin: .7rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.dbscan-math-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+}
+
+.dbscan-math-step {
+  min-width: 0;
+  padding: 1.1rem;
+  background: rgb(255 255 255 / 72%);
+  border: 1px solid var(--color-border);
+  border-radius: .85rem;
+}
+
+.dbscan-math-number {
+  display: inline-grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  color: var(--color-accent);
+  background: #EAF1FE;
+  border-radius: 50%;
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.dbscan-math-step h3,
+.dbscan-math-example h3 {
+  margin: .65rem 0 .4rem;
+  color: var(--color-primary);
+  font-size: 1rem;
+}
+
+.dbscan-math-step p,
+.dbscan-math-example p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.dbscan-math-equation {
+  min-height: 3.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: .85rem;
+  padding: .7rem .55rem;
+  overflow-x: auto;
+  color: var(--color-primary-deep);
+  background: #FFFCFA;
+  border-left: 3px solid var(--color-accent);
+  border-radius: .35rem;
+  font-size: .95rem;
+  text-align: center;
+}
+
+.dbscan-math-example {
+  margin-top: 1rem;
+  padding: 1.15rem 1.25rem;
+  background: rgb(243 224 220 / 56%);
+  border: 1px solid rgb(212 165 154 / 64%);
+  border-radius: .85rem;
+}
+
+.dbscan-math-example h3 {
+  margin-top: 0;
+}
+
+.dbscan-math-example .dbscan-math-takeaway {
+  margin-top: .7rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
 @media (max-width: 760px) {
   .dbscan-chart-wrap {
     width: min(100%, 30rem);
+  }
+
+  .dbscan-math-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dbscan-math {
+    background: rgb(255 252 250 / 82%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
