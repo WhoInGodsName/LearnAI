@@ -51,8 +51,9 @@
         <p>Sometimes data gathered is in many dimensions, which makes it abstract and unreadable to humans while also requiring high compute for models.  PCA
           is a method for reducing data dimensionality.<br/>
 
-          The key idea behind this algorithm is <strong>variance</strong>.  PCA wants to find a new vector for some data that has the most variance.  This is called
-          the <strong>first principal component</strong>.
+          The key idea behind this algorithm is <strong>variance</strong>.  PCA wants to find a new vector for some data that has the most variance;  This is called
+          the <strong>first principal component</strong> (PC1).  The <strong>second principle component</strong> (PC2) is the vector orthogonal the the PC1 vector.  PC1 will always
+          be the larger of the two vectors.
         
         </p>
       </section>
@@ -64,7 +65,6 @@
               <p class="eyebrow">Your data</p>
               <h2>From 2D to 1D</h2>
             </div>
-            <output class="pca-stage-chip" id="pca-stage-chip" aria-live="polite">2D data</output>
           </div>
           <div class="pca-chart-wrap">
             <svg class="pca-chart" id="pca-chart" viewBox="0 0 760 440" role="img" aria-labelledby="pca-chart-title pca-chart-description">
