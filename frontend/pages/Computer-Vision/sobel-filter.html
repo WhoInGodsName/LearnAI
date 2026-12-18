@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F3E0DC">
+    <link rel="icon" type="image/jpeg" href="../../images/lesson-pca.jpeg">
+    <meta name="description" content="Explore how the Sobel filter uses horizontal and vertical kernels to reveal image edges.">
+    <title>Sobel Filter — TrialsAndErrors.Academy</title>
+    <link rel="stylesheet" href="../../style/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style/linearRegression.css">
+    <link rel="stylesheet" href="../../style/sobelFilter.css">
+    <script src="../../nav.js" defer></script>
+    <script src="../../ML/sobelFilter.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="../../index.html" aria-label="Trials and Errors Academy home">Trials<span>and</span><span class="logo-glitch" data-text="Errors">Errors</span>.academy</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <svg class="nav-icon nav-icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="nav-icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="../../index.html#home">Home</a>
+        <a href="../../explore.html" aria-current="page">Explore</a>
+        <a href="../Misc/books.html">Books</a>
+        <a href="../Misc/ai-safety.html">AI Safety</a>
+        <a href="../Misc/about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="regression-main sobel-main">
+      <a class="back-link" href="../../explore.html">← Back to explore</a>
+      <section class="lesson-intro">
+        <p class="eyebrow">Computer Vision · Edge detection</p>
+        <h1>Find the <span>edges</span></h1>
+        <p>The Sobel filter looks for brightness changes. Two small kernels measure changes across and down an image; together, those gradients reveal its edges.</p>
+      </section>
+
+      <section class="playground sobel-playground" aria-label="Interactive Sobel filter demonstration">
+        <div class="graph-panel">
+          <div class="graph-heading">
+            <div>
+              <p class="eyebrow">Watch the filter work</p>
+              <h2>Scan the image for edges</h2>
+            </div>
+            <output class="equation sobel-progress-chip" id="sobel-progress-output" aria-live="polite">0% processed</output>
+          </div>
+
+          <div class="sobel-image-stage" id="sobel-image-stage" style="--sweep-x: 0%; --sweep-y: 0%">
+            <canvas id="sobel-canvas" role="img" aria-label="The image is processed row by row. Pixels behind the marker become a grayscale edge map, while the remaining image stays in colour."></canvas>
+            <img class="sobel-source-image" id="sobel-source-image" src="../../images/gaussian-blur-example.jpg" alt="" aria-hidden="true">
+            <span class="sobel-scan-pointer" aria-hidden="true"></span>
+          </div>
+          <div class="sobel-image-legend" aria-label="Image legend">
+            <span><i class="sobel-original-key" aria-hidden="true"></i>Original image</span>
+            <span><i class="sobel-edge-key" aria-hidden="true"></i>Sobel edge strength</span>
+          </div>
+        </div>
+
+        <aside class="controls-panel sobel-controls" aria-label="Sobel filter controls">
+          <p class="eyebrow">Apply the filter</p>
+          <h2>Reveal the edges</h2>
+          <p class="controls-hint">At each pixel, the two kernels measure horizontal and vertical brightness changes. Their combined gradient strength becomes a bright edge.</p>
+
+          <!-- <div class="sobel-kernels" aria-label="Sobel kernels">
+            <div class="sobel-kernel-card">
+              <h3>Horizontal · G<sub>x</sub></h3>
+              <table aria-label="Horizontal Sobel kernel">
+                <tbody><tr><td>−1</td><td>0</td><td>1</td></tr><tr><td>−2</td><td>0</td><td>2</td></tr><tr><td>−1</td><td>0</td><td>1</td></tr></tbody>
+              </table>
+            </div>
+            <div class="sobel-kernel-card">
+              <h3>Vertical · G<sub>y</sub></h3>
+              <table aria-label="Vertical Sobel kernel">
+                <tbody><tr><td>−1</td><td>−2</td><td>−1</td></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>2</td><td>1</td></tr></tbody>
+              </table>
+            </div>
+          </div> 
+          <p class="sobel-equation">Edge strength = √(G<sub>x</sub><sup>2</sup> + G<sub>y</sub><sup>2</sup>)</p> -->
+
+          <button class="sobel-play-button" id="sobel-play" type="button" aria-pressed="false">▶ Play filter</button>
+          <label class="range-control" for="sobel-progress">
+            <span class="range-label">Scan progress <output id="sobel-progress-value" for="sobel-progress">0%</output></span>
+            <input id="sobel-progress" type="range" min="0" max="100" step="1" value="0">
+            <span class="range-ends"><span>Start</span><span>Finish</span></span>
+          </label>
+          <button class="reset-button" id="sobel-reset" type="button">Reset filter</button>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
