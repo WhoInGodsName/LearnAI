@@ -50,6 +50,12 @@
         </p>
         <h1>What is <span>DBSCAN</span>?</h1>
         <p>DBSCAN groups points by density. Move the slider from left to right to watch it check neighbours, find core points, grow two nested clusters, and leave isolated points as noise.</p>
+        <h2>Epsilon neighborhood</h2>
+        <p>The epsilon parameter within DBSCAN refers to the "neighborhood" around the point in focus.  This epsilon, is the threshold for how many points need to be within its radius to
+          classify the focused point as part of the cluster; This point will be classified as a "core" point.  If the threshold <strong>is not</strong> met, but within the radius is a core point,
+          the focused point will be labeled as part of the cluster as an "edge point".  If a point doesnt meet the threshold and the epsilon radius doesnt contain a core point, the point 
+          will be labeled as an outlier.  This can be seen in action by playing with the interactive graph below!
+        </p>
       </section>
 
       <section class="playground dbscan-playground" aria-label="DBSCAN cluster-building visualization">
