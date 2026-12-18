@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style/linearRegression.css">
+    <link rel="stylesheet" href="../../style/boilerplateLessons.css">
     <link rel="stylesheet" href="../../style/naiveBayes.css">
     <link rel="stylesheet" href="../../style/python-code.css">
     <script src="../../ML/NaiveBayes.js" defer></script>
@@ -44,10 +45,12 @@
         <p>Naive Bayes can sort emails into spam and normal messages by learning which words tend to appear in each class. Choose the words in an email and watch the model compare their probabilities.</p>
       </section>
 
-      <h1>What is a <span>Naive Bayes Classifier?</span></h1>
-      <p>Naive Bayes is a <strong>supervised</strong> Machine Learning model. 
-        In the example below, it trains off of emails that have already been labelled as spam or normal, 
-        then uses the words in a new email to estimate which class it belongs to.</p>
+      <section class="lesson-overview" aria-labelledby="naive-bayes-overview-title">
+        <h2 id="naive-bayes-overview-title">What is a <span>Naive Bayes Classifier?</span></h2>
+        <p>Naive Bayes is a <strong>supervised</strong> Machine Learning model.
+          In the example below, it trains off of emails that have already been labelled as spam or normal,
+          then uses the words in a new email to estimate which class it belongs to.</p>
+      </section>
 
       <section class="playground naive-bayes-playground" aria-label="Naive Bayes email classification demo">
         <div class="graph-panel">

@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style/linearRegression.css">
+    <link rel="stylesheet" href="../../style/boilerplateLessons.css">
     <link rel="stylesheet" href="../../style/dbscan.css">
     <script src="../../ML/DBSCAN.js" defer></script>
     <script src="../../nav.js" defer></script>
@@ -40,18 +41,22 @@
 
     <main class="regression-main dbscan-main">
       <a class="back-link" href="../../explore.html">← Back to explore</a>
-      <p class="eyebrow">Classical Machine Learning · DBSCAN</p>
       <section class="lesson-intro">
-        
+        <p class="eyebrow">Classical Machine Learning · DBSCAN</p>
         <h1>Grouping with <span>Density</span>!</h1>
         <p>As we saw with K-Means Clustering, when encountering clusters that contained trickier shapes such as crescents, nested shapes, rings; K-means wasnt able to cluster 
           them effectively, leaving large errors and variance.  Density Based Spatial Clustering of Applications with Noise (DBSCAN) allows us to tackle these trickier clusters 
           by clustering based off the density of the data rather than with centroids.
         </p>
-        
-        <h1>What is <span>DBSCAN</span>?</h1>
+      </section>
+
+      <section class="lesson-overview" aria-labelledby="dbscan-overview-title">
+        <h2 id="dbscan-overview-title">What is <span>DBSCAN</span>?</h2>
         <p>DBSCAN groups points by density. Move the slider from left to right to watch it check neighbours, find core points, grow two nested clusters, and leave isolated points as noise.</p>
-        <h2>Epsilon neighborhood</h2>
+      </section>
+
+      <section class="lesson-overview" aria-labelledby="dbscan-epsilon-title">
+        <h2 id="dbscan-epsilon-title">Epsilon neighborhood</h2>
         <p>The epsilon parameter within DBSCAN refers to the "neighborhood" around the point in focus.  This epsilon, is the threshold for how many points need to be within its radius to
           classify the focused point as part of the cluster; This point will be classified as a "core" point.  If the threshold <strong>is not</strong> met, but within the radius is a core point,
           the focused point will be labeled as part of the cluster as an "edge point".  If a point doesnt meet the threshold and the epsilon radius doesnt contain a core point, the point 

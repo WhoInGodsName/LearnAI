@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style/linearRegression.css">
+    <link rel="stylesheet" href="../../style/boilerplateLessons.css">
     <script src="../../ML/LogisticRegression.js" defer></script>
      <!-- Load MathJax -->
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -44,13 +45,17 @@
       <section class="lesson-intro">
         <p class="eyebrow">Classical Machine Learning · Logistic Regression</p>
         <h1>A decision isn't always <span>linear</span></h1>
-        <p></p>
       </section>
-      
-      <h1>What is <span>Logistic Regression?</span></h1>
-      <p>Logistic regression estimates the probability that an example belongs to class 1. First, it calculates a linear score, \(z = mx + b\). Then it transforms that score into a probability between 0 and 1 with the sigmoid function: \( \hat{p} = \sigma(z) = \frac{1}{1 + e^{-z}} \).</p>
-      <h1>Shape the curve.</h1>
-      <p>Adjust the slope and intercept. Watch how the sigmoid curve changes the predicted probability. </p>
+
+      <section class="lesson-overview" aria-labelledby="logistic-overview-title">
+        <h2 id="logistic-overview-title">What is <span>Logistic Regression?</span></h2>
+        <p>Logistic regression estimates the probability that an example belongs to class 1. First, it calculates a linear score, \(z = mx + b\). Then it transforms that score into a probability between 0 and 1 with the sigmoid function: \( \hat{p} = \sigma(z) = \frac{1}{1 + e^{-z}} \).</p>
+      </section>
+
+      <section class="lesson-overview" aria-labelledby="logistic-curve-title">
+        <h2 id="logistic-curve-title">Shape the curve</h2>
+        <p>Adjust the slope and intercept. Watch how the sigmoid curve changes the predicted probability.</p>
+      </section>
 
       <section class="playground" aria-label="Logistic regression playground">
         <div class="graph-panel">

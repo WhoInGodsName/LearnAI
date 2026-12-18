@@ -12,6 +12,10 @@
   line-height: 1.65;
 }
 
+.dbscan-main .lesson-intro > .eyebrow {
+  font-size: .78rem;
+}
+
 .dbscan-chart-wrap {
   width: min(100%, 34rem);
   height: auto;
