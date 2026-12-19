@@ -113,6 +113,11 @@
   box-shadow: 0 0 .8rem rgb(66 133 244 / 82%), 0 .3rem 1rem rgb(31 95 201 / 42%);
 }
 
+.book-card:hover .book-badge--advanced,
+.book-card:focus-visible .book-badge--advanced {
+  box-shadow: 0 0 .9rem rgb(242 66 39 / 92%), 0 .35rem 1rem rgb(122 16 28 / 52%);
+}
+
 @keyframes beginner-badge-wiggle {
   0%, 100% { transform: rotate(5deg) scale(1); }
   25% { transform: rotate(1deg) scale(1.04); }
