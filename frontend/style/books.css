@@ -57,7 +57,10 @@
   z-index: 1;
   top: 1rem;
   right: .65rem;
-  max-width: 8.25rem;
+  display: grid;
+  width: 8.25rem;
+  min-height: 2.8rem;
+  place-items: center;
   padding: .45rem .7rem;
   color: #fff;
   background: var(--color-accent);
