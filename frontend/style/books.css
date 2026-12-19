@@ -72,6 +72,41 @@
   pointer-events: none;
 }
 
+.book-badge--advanced {
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, #A9142C, #D92F22 52%, #8D102A);
+  border-color: rgb(255 229 202 / 95%);
+  box-shadow: 0 0 .5rem rgb(226 51 32 / 72%), 0 .25rem .8rem rgb(122 16 28 / 36%);
+}
+
+.book-badge--advanced::before {
+  position: absolute;
+  z-index: -1;
+  inset: -80%;
+  background-image:
+    repeating-conic-gradient(from 12deg at 50% 50%, rgb(255 235 166 / 38%) 0deg 4deg, transparent 4deg 11deg),
+    radial-gradient(ellipse at 22% 28%, rgb(255 154 53 / 92%), transparent 52%),
+    radial-gradient(ellipse at 78% 72%, rgb(109 7 32 / 85%), transparent 58%);
+  content: "";
+  opacity: .72;
+}
+
+.book-card:hover .book-badge--advanced,
+.book-card:focus-visible .book-badge--advanced {
+  box-shadow: 0 0 .9rem rgb(242 66 39 / 92%), 0 .35rem 1rem rgb(122 16 28 / 52%);
+}
+
+.book-card:hover .book-badge--advanced::before,
+.book-card:focus-visible .book-badge--advanced::before {
+  animation: advanced-badge-flare .7s ease-in-out infinite alternate;
+}
+
+@keyframes advanced-badge-flare {
+  from { transform: rotate(-7deg) scale(.96); opacity: .55; }
+  to { transform: rotate(7deg) scale(1.06); opacity: .9; }
+}
+
 .book-card:hover .book-badge,
 .book-card:focus-visible .book-badge {
   animation: beginner-badge-wiggle .48s ease-in-out;
@@ -87,7 +122,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .book-card:hover .book-badge,
-  .book-card:focus-visible .book-badge {
+  .book-card:focus-visible .book-badge,
+  .book-card:hover .book-badge--advanced::before,
+  .book-card:focus-visible .book-badge--advanced::before {
     animation: none;
   }
 }
