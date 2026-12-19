@@ -12,7 +12,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style/linearRegression.css">
-    <link rel="stylesheet" href="../../style/boilerplateLessons.css">
     <link rel="stylesheet" href="../../style/dbscan.css">
     <script src="../../ML/DBSCAN.js" defer></script>
     <script src="../../nav.js" defer></script>
@@ -41,22 +40,18 @@
 
     <main class="regression-main dbscan-main">
       <a class="back-link" href="../../explore.html">← Back to explore</a>
+      <p class="eyebrow">Classical Machine Learning · DBSCAN</p>
       <section class="lesson-intro">
-        <p class="eyebrow">Classical Machine Learning · DBSCAN</p>
+        
         <h1>Grouping with <span>Density</span>!</h1>
         <p>As we saw with K-Means Clustering, when encountering clusters that contained trickier shapes such as crescents, nested shapes, rings; K-means wasnt able to cluster 
           them effectively, leaving large errors and variance.  Density Based Spatial Clustering of Applications with Noise (DBSCAN) allows us to tackle these trickier clusters 
           by clustering based off the density of the data rather than with centroids.
         </p>
-      </section>
 
-      <section class="lesson-overview" aria-labelledby="dbscan-overview-title">
-        <h2 id="dbscan-overview-title">What is <span>DBSCAN</span>?</h2>
+        <h1>What is <span>DBSCAN</span>?</h1>
         <p>DBSCAN groups points by density. Move the slider from left to right to watch it check neighbours, find core points, grow two nested clusters, and leave isolated points as noise.</p>
-      </section>
-
-      <section class="lesson-overview" aria-labelledby="dbscan-epsilon-title">
-        <h2 id="dbscan-epsilon-title">Epsilon neighborhood</h2>
+        <h2>Epsilon neighborhood</h2>
         <p>The epsilon parameter within DBSCAN refers to the "neighborhood" around the point in focus.  This epsilon, is the threshold for how many points need to be within its radius to
           classify the focused point as part of the cluster; This point will be classified as a "core" point.  If the threshold <strong>is not</strong> met, but within the radius is a core point,
           the focused point will be labeled as part of the cluster as an "edge point".  If a point doesnt meet the threshold and the epsilon radius doesnt contain a core point, the point 
@@ -117,43 +112,7 @@
             </code>
           </pre>
       </div>
-
-      <section class="dbscan-math" aria-labelledby="dbscan-math-title">
-        <div class="dbscan-math-heading">
-          <p class="eyebrow">Optional · go deeper</p>
-          <h2 id="dbscan-math-title">The maths behind <span>DBSCAN</span></h2>
-          <p>DBSCAN turns distance and neighbour counts into a rule for deciding which points belong together.</p>
-        </div>
-
-        <div class="dbscan-math-grid">
-          <article class="dbscan-math-step">
-            <span class="dbscan-math-number">01</span>
-            <h3>Measure distance</h3>
-            <p>For two points in this 2D example, Euclidean distance measures how far apart they are.</p>
-            <div class="dbscan-math-equation">\(d(p,q)=\sqrt{(p_x-q_x)^2+(p_y-q_y)^2}\)</div>
-          </article>
-
-          <article class="dbscan-math-step">
-            <span class="dbscan-math-number">02</span>
-            <h3>Count neighbours</h3>
-            <p>The ε-neighbourhood contains every data point no farther than ε from the point being checked. The point itself counts.</p>
-            <div class="dbscan-math-equation">\(N_\varepsilon(p)=\{q\in D\mid d(p,q)\leq\varepsilon\}\)</div>
-          </article>
-
-          <article class="dbscan-math-step">
-            <span class="dbscan-math-number">03</span>
-            <h3>Identify core points</h3>
-            <p>A point is a core point when its ε-neighbourhood contains at least MinPts points.</p>
-            <div class="dbscan-math-equation">\(|N_\varepsilon(p)|\geq\text{MinPts}\)</div>
-          </article>
-        </div>
-
-        <div class="dbscan-math-example">
-          <h3>Putting the rules together</h3>
-          <p>In the graph above, ε = 0.46 and MinPts = 4. If a point has itself and three neighbours inside that radius, its neighbourhood count is 4, so it is a core point. A point with only itself and two neighbours is not core; it joins a cluster as a border point only if it lies within ε of a core point. Otherwise, DBSCAN labels it noise.</p>
-          <p class="dbscan-math-takeaway">Clusters grow by expanding the neighbourhoods of core points. Border points can join a cluster, but they do not expand it.</p>
-        </div>
-      </section>
+      
     </main>
   </body>
 </html>
