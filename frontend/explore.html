@@ -13,9 +13,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style/linearRegression.css">
     <link rel="stylesheet" href="style/explore.css">
+    <script src="waves.js" defer></script>
       <script src="nav.js" defer></script>
   </head>
   <body>
+    <canvas class="wave-field explore-wave-field" aria-hidden="true"></canvas>
     <header class="site-header">
       <a class="site-logo" href="index.html" aria-label="Trials and Errors Academy home">Trials<span>and</span><span class="logo-glitch" data-text="Errors">Errors</span>.academy</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
@@ -32,13 +34,14 @@
     
     <main class="regression-main explore-main">
       <a class="back-link" href="index.html">← Back to home</a>
-      <section class="explore-intro">
-        <p class="eyebrow">Let's see what piques your interest!</p>
-        <h1>Σxplore <span>Classical Machine Learning</span></h1>
-        <p>Pick one of the various models that paved the way for modern Machine Learning methods!</p>
-      </section>
+      <section class="classical-ml-section" aria-labelledby="classical-ml-title">
+        <div class="neural-network-intro">
+          <p class="eyebrow">Let's see what piques your interest!</p>
+          <h1 id="classical-ml-title">Σxplore <span>Classical Machine Learning</span></h1>
+          <p>Pick one of the various models that paved the way for modern Machine Learning methods!</p>
+        </div>
 
-      <section class="algorithm-grid" aria-label="Algorithm lessons">
+        <div class="algorithm-grid" aria-label="Algorithm lessons">
         <a class="algorithm-card is-available" href="pages/Classical-ML/linear-regression.html">
           <img class="algorithm-image algorithm-image-handdrawn" src="images/lesson-linear-regression.jpg" alt="Hand-drawn scatter plot with a fitted line and blue data points">
           <div class="card-content">
@@ -119,6 +122,7 @@
           </div>
         </a>
 
+        </div>
       </section>
 
       <section class="computer-vision-section" aria-labelledby="computer-vision-title">
@@ -157,6 +161,23 @@
           <article class="algorithm-card is-coming-soon" aria-label="Hough Line Transform, coming soon">
             <svg class="algorithm-image" viewBox="0 0 640 360" role="img" aria-label="Detected image edges mapped to intersecting lines in Hough space"><defs><filter id="cv-sketch-6" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs><rect width="640" height="360" fill="#FFFFFF"/><g filter="url(#cv-sketch-6)"><rect x="42" y="54" width="245" height="252" rx="8" fill="#5C2018"/><path d="M85 260 188 100 247 260M117 210h95" fill="none" stroke="#FFFFFF" stroke-width="5"/><path d="M325 180h54m-14-14 14 14-14 14" fill="none" stroke="#4285F4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="400" y="54" width="198" height="252" rx="8" fill="#FFFFFF" stroke="#D4A59A" stroke-width="3"/><path d="M425 265 570 95M430 100 570 270M424 180h150" fill="none" stroke="#5C2018" stroke-width="3"/><circle cx="500" cy="180" r="18" fill="#4285F4"/><circle cx="500" cy="180" r="40" fill="none" stroke="#4285F4" stroke-width="3" stroke-dasharray="6 6"/></g></svg>
             <div class="card-content"><div class="card-meta"><span class="card-category">Feature detection</span><span class="status">Coming soon</span></div><h2 class="card-title">Hough Line Transform</h2><p class="card-description">Turn image edges into votes in parameter space to find strong lines, even when edges are broken.</p></div>
+          </article>
+
+          <article class="algorithm-card is-coming-soon" aria-label="Diffusion Models, coming soon">
+            <svg class="algorithm-image diffusion-image" viewBox="0 0 640 360" role="img" aria-label="Random noise gradually becoming a generated landscape">
+              <defs><filter id="diffusion-grain"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" seed="18"/></filter></defs>
+              <rect width="640" height="360" fill="#fffaf7"/>
+              <rect x="42" y="62" width="220" height="236" rx="18" fill="#9b9697"/>
+              <rect x="42" y="62" width="220" height="236" rx="18" filter="url(#diffusion-grain)" opacity=".8"/>
+              <path d="M290 180h58m-16-16 16 16-16 16" fill="none" stroke="#4285F4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="378" y="62" width="220" height="236" rx="18" fill="#f4e6df"/>
+              <circle cx="535" cy="119" r="24" fill="#e9a95d"/>
+              <path d="M378 229 445 161l44 42 37-33 72 63v65H378z" fill="#9ab7aa"/>
+              <path d="m378 252 80-50 53 35 50-27 37 27v61H378z" fill="#557b70"/>
+              <text x="111" y="329" fill="#5c2018" font-family="Ubuntu, sans-serif" font-size="20">noise</text>
+              <text x="452" y="329" fill="#5c2018" font-family="Ubuntu, sans-serif" font-size="20">image</text>
+            </svg>
+            <div class="card-content"><div class="card-meta"><span class="card-category">Generative models</span><span class="status">Coming soon</span></div><h2 class="card-title">Diffusion Models</h2><p class="card-description">See how a model can turn random noise into a detailed image, one denoising step at a time.</p></div>
           </article>
         </div>
       </section>

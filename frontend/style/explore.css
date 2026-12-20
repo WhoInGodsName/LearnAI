@@ -3,6 +3,19 @@
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
+.explore-wave-field {
+  position: fixed;
+  inset: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  opacity: .72;
+}
+
+.explore-main {
+  position: relative;
+  z-index: 1;
+}
+
 .explore-intro h1 {
   margin: 0 0 .75rem;
   color: var(--color-primary);
@@ -31,7 +44,7 @@
   overflow: hidden;
   flex-direction: column;
   color: var(--color-text);
-  background: var(--color-surface);
+  background: rgb(255 252 250 / 92%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -45,8 +58,16 @@
 .algorithm-card.is-available:hover {
   transform: translateY(-4px);
   border-color: var(--color-primary-soft);
-  box-shadow: 0 1rem 2rem rgb(59 59 59 / 12%);
+  box-shadow: 0 1rem 2rem rgb(66 133 244 / 16%), 0 .25rem .75rem rgb(92 32 24 / 8%);
 }
+
+.algorithm-card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.algorithm-image { transition: transform 260ms ease, filter 260ms ease; }
+.algorithm-card.is-available:hover .algorithm-image { transform: scale(1.025); filter: saturate(1.08); }
 
 .algorithm-image {
   display: block;
@@ -131,6 +152,9 @@
   font-weight: 750;
 }
 
+.card-action > span { display: inline-block; transition: transform 180ms ease; }
+.algorithm-card.is-available:hover .card-action > span { transform: translateX(4px); }
+
 .is-coming-soon .card-content {
   min-height: 10rem;
 }
@@ -147,9 +171,19 @@
 
 
 .neural-network-section,
-.computer-vision-section {
+.computer-vision-section,
+.classical-ml-section {
   margin-top: clamp(3.5rem, 8vw, 6rem);
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 100% 0%, rgb(66 133 244 / 9%), transparent 52%), rgb(255 252 250 / 48%);
+  box-shadow: 0 1rem 3rem rgb(92 32 24 / 6%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
+
+.computer-vision-section .neural-network-intro h1 span { color: var(--color-highlight); }
 
 .neural-network-intro {
   max-width: 48rem;
@@ -177,4 +211,13 @@
 
 .neural-network-grid {
   margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .neural-network-section, .computer-vision-section, .classical-ml-section { padding: 1rem; border-radius: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .algorithm-card.is-available, .algorithm-image, .card-action > span { transition: none; }
+  .algorithm-card.is-available:hover .algorithm-image { transform: none; }
 }
