@@ -16,6 +16,73 @@
   z-index: 1;
 }
 
+.explore-title {
+  margin: 1.5rem 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.explore-title h1 {
+  max-width: 56rem;
+  margin: 0;
+  color: var(--color-primary);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -.06em;
+}
+
+.explore-title > p {
+  margin: .75rem 0 0;
+  color: var(--color-text-muted);
+  font-size: .9rem;
+}
+
+.explore-letter {
+  position: relative;
+  display: inline-block;
+  color: var(--color-accent);
+  cursor: help;
+  transition: color 140ms ease, transform 180ms ease;
+}
+
+.explore-letter::before {
+  position: absolute;
+  inset: 0;
+  content: attr(data-greek);
+  color: var(--color-highlight);
+  opacity: 0;
+  transform: translateY(.16em) scale(.75);
+  transition: opacity 140ms ease, transform 180ms ease;
+}
+
+.explore-letter::after {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + .45rem);
+  left: 50%;
+  width: max-content;
+  max-width: min(15rem, 75vw);
+  padding: .45rem .65rem;
+  color: #fff;
+  background: var(--color-primary);
+  border-radius: .45rem;
+  content: attr(data-tip);
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -.2rem);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.explore-letter:hover,
+.explore-letter:focus-visible { z-index: 5; color: transparent; transform: translateY(-2px); }
+.explore-letter:hover::before,
+.explore-letter:focus-visible::before { opacity: 1; transform: translateY(0) scale(1); }
+.explore-letter:hover::after,
+.explore-letter:focus-visible::after { z-index: 10; opacity: 1; transform: translate(-50%, 0); }
+.explore-letter:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: .15rem; }
+
 .explore-intro h1 {
   margin: 0 0 .75rem;
   color: var(--color-primary);
@@ -172,7 +239,9 @@
 
 .neural-network-section,
 .computer-vision-section,
-.classical-ml-section {
+.classical-ml-section,
+.reinforcement-learning-section,
+.advanced-topics-section {
   margin-top: clamp(3.5rem, 8vw, 6rem);
   padding: clamp(1.25rem, 3.5vw, 2.5rem);
   border: 1px solid rgb(255 255 255 / 72%);
@@ -213,11 +282,20 @@
   margin-top: 1.5rem;
 }
 
+.reinforcement-learning-grid,
+.advanced-topics-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
 @media (max-width: 600px) {
-  .neural-network-section, .computer-vision-section, .classical-ml-section { padding: 1rem; border-radius: 1.1rem; }
+  .neural-network-section, .computer-vision-section, .classical-ml-section, .reinforcement-learning-section, .advanced-topics-section { padding: 1rem; border-radius: 1.1rem; }
+  .explore-title { margin-top: 1rem; }
+  .explore-title h1 { font-size: clamp(2.4rem, 10vw, 3.4rem); }
+  .explore-letter::after { left: 0; transform: translate(0, -.2rem); }
+  .explore-letter:hover::after, .explore-letter:focus-visible::after { transform: translate(0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .algorithm-card.is-available, .algorithm-image, .card-action > span { transition: none; }
+  .algorithm-card.is-available, .algorithm-image, .card-action > span, .explore-letter, .explore-letter::before, .explore-letter::after { transition: none; }
   .algorithm-card.is-available:hover .algorithm-image { transform: none; }
 }
