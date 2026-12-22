@@ -32,6 +32,13 @@
     });
   });
 
+  const requestedBookId = new URLSearchParams(window.location.search).get('book');
+  if (requestedBookId) {
+    const requestedBook = Array.from(document.querySelectorAll('.book-card'))
+      .find((card) => card.dataset.bookId === requestedBookId);
+    requestedBook?.click();
+  }
+
   closeButton.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
