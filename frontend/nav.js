@@ -1,5 +1,25 @@
 (() => {
+  let backToTop = document.querySelector('.back-to-top');
   const header = document.querySelector('.site-header');
+
+  if (!backToTop) {
+    backToTop = document.createElement('a');
+    backToTop.className = 'back-to-top';
+    backToTop.href = '#top';
+    backToTop.setAttribute('aria-label', 'Back to top');
+    backToTop.textContent = '↑';
+    document.body.append(backToTop);
+  }
+
+  if (header && !header.id) header.id = 'top';
+
+  const updateBackToTop = () => {
+    backToTop.classList.toggle('is-visible', window.scrollY > 360);
+  };
+
+  updateBackToTop();
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+
   const toggle = header?.querySelector('.nav-toggle');
   const nav = header?.querySelector('#site-nav');
   if (!header || !toggle || !nav) return;
