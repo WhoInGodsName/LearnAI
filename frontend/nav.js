@@ -19,6 +19,11 @@
 
   updateBackToTop();
   window.addEventListener('scroll', updateBackToTop, { passive: true });
+  backToTop.addEventListener('click', (event) => {
+    event.preventDefault();
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    window.scrollTo({ top: 0, behavior });
+  });
 
   const toggle = header?.querySelector('.nav-toggle');
   const nav = header?.querySelector('#site-nav');
