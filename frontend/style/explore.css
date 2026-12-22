@@ -239,6 +239,7 @@
 
 .neural-network-section,
 .computer-vision-section,
+.information-theory-section,
 .classical-ml-section,
 .reinforcement-learning-section,
 .advanced-topics-section {
@@ -288,7 +289,7 @@
 }
 
 @media (max-width: 600px) {
-  .neural-network-section, .computer-vision-section, .classical-ml-section, .reinforcement-learning-section, .advanced-topics-section { padding: 1rem; border-radius: 1.1rem; }
+  .neural-network-section, .computer-vision-section, .information-theory-section, .classical-ml-section, .reinforcement-learning-section, .advanced-topics-section { padding: 1rem; border-radius: 1.1rem; }
   .explore-title { margin-top: 1rem; }
   .explore-title h1 { font-size: clamp(2.4rem, 10vw, 3.4rem); }
   .explore-letter::after { left: 0; transform: translate(0, -.2rem); }
