@@ -20,7 +20,7 @@
     <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-python.min.js" defer></script>
     <script src="../../ML/CopyCode.js" defer></script>
-
+    <!-- Load MathJax -->
     <script src="../../nav.js" defer></script>
     <script src="../../ML/principalComponentAnalysis.js" defer></script>
   </head>
@@ -180,7 +180,22 @@
           </div>
         </div>
         <h2>Finding the <span>Eigenvalues</span> and <span>Eigenvectors</span></h2>
-        <p>Once the data cluster has been centered we can find the correlation matrix.  A correlation matrix shows which data has the largest variation</p>
+        <p>Once the data cluster has been centered we can find the correlation matrix.  A correlation matrix shows each variables individual variance as well as the variance in 
+          relation to each other.  Lets take an example; Say we have 2 varibles, height and weight for 4 people, this is shown in the matrix below.  Each row is 1 of the 4 people, column 1
+          is the height (cm),  column 2 is the weight (kg). <br/>
+
+          \[
+\mathbf{X}_{4 \times 2} =
+\begin{bmatrix}
+170 & 75 \\
+183 & 85 \\
+160 & 59 \\
+190 & 100
+\end{bmatrix},
+\qquad
+Column_1 = \text{Height}, \quad Column_2 = \text{Weight}.
+\]
+        </p>
         <h2>Checking the <span>Score</span>board</h2>
         <h2>Back to our own <span>Dimension</span>!</h2>
       </section>
