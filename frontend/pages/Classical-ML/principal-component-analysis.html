@@ -179,8 +179,7 @@
             <p id="pca-centering-help" class="pca-centering-insight" aria-live="polite">With the mean left in, raw-coordinate PC1 is pulled toward the cloud’s offset. Move the cloud to (0, 0) to see its variance direction.</p>
           </div>
         </div>
-        <h2>Finding the <span>Eigenvalues</span> and <span>Eigenvectors</span></h2>
-        <p>Once the data cluster has been centered we can find the correlation matrix. A correlation matrix shows each variable's individual variance as well as the variance in relation to the other variables. For example, the matrix below records the height and weight of four people. Each row is one person; \(C_1\) is height in centimetres and \(C_2\) is weight in kilograms.</p>
+        <p>Now that we can see what centering does, lets apply it to some real data!  The matrix below records the height and weight of four people. Each row is one person; \(C_1\) is height in centimetres and \(C_2\) is weight in kilograms.</p>
         <div class="math-display">
           \[
           \mathbf{X}_{4 \times 2} =
@@ -215,7 +214,11 @@
           14.25 & 20.25
           \end{bmatrix}.
           \]
-        </div>
+        </div></p>
+        <h2>Finding the <span>Eigenvalues</span> and <span>Eigenvectors</span></h2>
+        <p>Once the data cluster has been centered we can find the correlation matrix. 
+          A correlation matrix shows each variable's individual variance as well as the variance in relation to the other variables. 
+          Using the newly centered data from the previous section we can find its correlation matrix!
         <h2>Checking the <span>Score</span>board</h2>
         <h2>Back to our own <span>Dimension</span>!</h2>
       </section>
