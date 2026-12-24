@@ -362,4 +362,16 @@
 @media (max-width: 560px) {
   .pca-centering-demo { padding: .9rem; }
   .pca-centering-legend { font-size: .72rem; }
+
+  .lesson-notes .math-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lesson-notes .math-display mjx-container[display="true"] {
+    min-width: max-content;
+    margin-inline: 0;
+  }
 }
