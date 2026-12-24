@@ -60,7 +60,6 @@
           The key idea behind this algorithm is <strong>variance</strong>.  PCA wants to find a new vector for some data that has the most variance;  This is called
           the <strong>first principal component</strong> (PC1).  The <strong>second principle component</strong> (PC2) is the vector orthogonal the the PC1 vector.  PC1 will always
           be the larger of the two vectors.
-        
         </p>
       </section>
 
@@ -135,7 +134,9 @@
         <h2><span>Center</span> the data</h2>
         <p>Before we get started, lets make an assumption; The data we are referring to is plotted in 2 dimensions (x, y).  Great!  Now that we have that sorted lets get into 
           the meat and potatos!<br/> 
-          Centering the data cloud around the origin (0,0) lets PCA capture its internal variance rather than its location. Imagine a cluster centred at (100,100). If we calculate components from the raw, uncentred coordinates, PC1 can be dominated by the direction from the origin to the cluster. Standard PCA avoids this by subtracting the mean first. Use the graph below to compare both directions.</p>
+          Centering the data cloud around the origin (0,0) lets PCA capture its internal variance rather than its location. Imagine a cluster centred at (100,100). 
+          If we calculate components from the raw, uncentred coordinates, PC1 can be dominated by the direction from the origin to the cluster. 
+          Standard PCA avoids this by subtracting the mean first. Use the graph below to compare both directions.</p>
         <div class="pca-centering-demo" aria-labelledby="pca-centering-heading">
           <div class="pca-centering-intro">
             <p class="eyebrow">Interactive comparison</p>
@@ -179,6 +180,7 @@
           </div>
         </div>
         <h2>Finding the <span>Eigenvalues</span> and <span>Eigenvectors</span></h2>
+        <p>Once the data cluster has been centered we can find the correlation matrix.  A correlation matrix shows which data has the largest variation</p>
         <h2>Checking the <span>Score</span>board</h2>
         <h2>Back to our own <span>Dimension</span>!</h2>
       </section>
