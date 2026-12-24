@@ -196,7 +196,8 @@
     const mean = toScreen(dataMean.x, dataMean.y);
     const isCentered = offset === 0;
     const rawLength = 145 * scale;
-    const centeredHalfLength = 27 * scale;
+    // Keep the full centered vector the same length as the raw-coordinate vector.
+    const centeredHalfLength = rawLength / 2;
     const rawEnd = {
       x: origin.x + Math.cos(rawAngle) * rawLength,
       y: origin.y - Math.sin(rawAngle) * rawLength
