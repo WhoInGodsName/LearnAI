@@ -139,3 +139,109 @@
   slider.addEventListener("input", updateAnimation);
   updateAnimation();
 })();
+
+(() => {
+  const slider = document.querySelector("#pca-centering-offset");
+  const output = document.querySelector("#pca-centering-offset-value");
+  const pointsLayer = document.querySelector("#pca-centering-points");
+  const pc1Line = document.querySelector("#pca-centering-pc1");
+  const legendKey = document.querySelector("#pca-centering-key");
+  const legendLabel = document.querySelector("#pca-centering-key-label");
+  const centroidRing = document.querySelector("#pca-centering-centroid-ring");
+  const insight = document.querySelector("#pca-centering-help");
+  if (!slider || !pointsLayer || !pc1Line || !centroidRing) return;
+
+  const namespace = "http://www.w3.org/2000/svg";
+  const plot = { left: 52, top: 34, size: 360, min: -25, max: 140 };
+  const spread = [
+    [-22, -3], [-18, 4], [-14, 1], [-10, -5], [-6, 2], [-2, -1],
+    [2, 3], [6, -4], [10, 5], [14, -2], [18, 1], [22, -1]
+  ];
+  const angle = 20 * Math.PI / 180;
+  const scale = plot.size / (plot.max - plot.min);
+
+  function toScreen(x, y) {
+    const range = plot.max - plot.min;
+    return {
+      x: plot.left + ((x - plot.min) / range) * plot.size,
+      y: plot.top + ((plot.max - y) / range) * plot.size
+    };
+  }
+
+  function principalAngle(points, centre) {
+    let xx = 0;
+    let xy = 0;
+    let yy = 0;
+    points.forEach(({ x, y }) => {
+      const dx = x - centre.x;
+      const dy = y - centre.y;
+      xx += dx * dx;
+      xy += dx * dy;
+      yy += dy * dy;
+    });
+    return 0.5 * Math.atan2(2 * xy, xx - yy);
+  }
+
+  function draw() {
+    const offset = Number(slider.value);
+    const centre = { x: offset, y: offset };
+    const points = spread.map(([along, across]) => ({
+      x: centre.x + along * Math.cos(angle) - across * Math.sin(angle),
+      y: centre.y + along * Math.sin(angle) + across * Math.cos(angle)
+    }));
+    const dataMean = points.reduce((sum, point) => ({ x: sum.x + point.x / points.length, y: sum.y + point.y / points.length }), { x: 0, y: 0 });
+    const centeredAngle = principalAngle(points, dataMean);
+    const rawAngle = principalAngle(points, { x: 0, y: 0 });
+    const origin = toScreen(0, 0);
+    const mean = toScreen(dataMean.x, dataMean.y);
+    const isCentered = offset === 0;
+    const rawLength = 145 * scale;
+    const centeredHalfLength = 27 * scale;
+    const rawEnd = {
+      x: origin.x + Math.cos(rawAngle) * rawLength,
+      y: origin.y - Math.sin(rawAngle) * rawLength
+    };
+    const centeredStart = {
+      x: mean.x - Math.cos(centeredAngle) * centeredHalfLength,
+      y: mean.y + Math.sin(centeredAngle) * centeredHalfLength
+    };
+    const centeredEnd = {
+      x: mean.x + Math.cos(centeredAngle) * centeredHalfLength,
+      y: mean.y - Math.sin(centeredAngle) * centeredHalfLength
+    };
+    const pcStart = isCentered ? centeredStart : origin;
+    const pcEnd = isCentered ? centeredEnd : rawEnd;
+    pc1Line.setAttribute("x1", pcStart.x);
+    pc1Line.setAttribute("y1", pcStart.y);
+    pc1Line.setAttribute("x2", pcEnd.x);
+    pc1Line.setAttribute("y2", pcEnd.y);
+    pc1Line.classList.toggle("is-centered", isCentered);
+    pc1Line.setAttribute("marker-end", isCentered ? "url(#pca-centering-centered-arrow)" : "url(#pca-centering-raw-arrow)");
+    centroidRing.setAttribute("cx", mean.x);
+    centroidRing.setAttribute("cy", mean.y);
+
+    pointsLayer.replaceChildren(...points.map((point) => {
+      const circle = document.createElementNS(namespace, "circle");
+      const position = toScreen(point.x, point.y);
+      circle.setAttribute("cx", position.x);
+      circle.setAttribute("cy", position.y);
+      circle.setAttribute("r", "4.5");
+      circle.setAttribute("class", "pca-centering-point");
+      return circle;
+    }));
+
+    if (output) output.value = `(${offset}, ${offset})`;
+    if (legendKey) legendKey.classList.toggle("is-centered", isCentered);
+    if (legendLabel) legendLabel.textContent = isCentered ? "PC1 · variance at origin" : "PC1 · raw coordinates";
+    if (insight) {
+      if (isCentered) {
+        insight.textContent = "The cloud is now centred at (0, 0). Its location no longer pulls the direction, so the red arrow shows the cloud’s variance.";
+      } else {
+        insight.textContent = "With the mean left in, raw-coordinate PC1 is pulled toward the cluster’s offset. Move the cloud to (0, 0) to see its variance direction.";
+      }
+    }
+  }
+
+  slider.addEventListener("input", draw);
+  draw();
+})();

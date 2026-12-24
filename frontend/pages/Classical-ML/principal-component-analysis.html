@@ -135,9 +135,49 @@
         <h2><span>Center</span> the data</h2>
         <p>Before we get started, lets make an assumption; The data we are referring to is plotted in 2 dimensions (x, y).  Great!  Now that we have that sorted lets get into 
           the meat and potatos!<br/> 
-          Centering the data "cloud" around the the origin - in this case (0,0) - allows the principle components to accurately capture the true variance of the data.  Lets try 
-        and example that may demonstrate what this means a little more clearly.  Say we have a "cloud" or "cluster" of data centering around the 2D point (100,100), if we try capture
-      the principle components of this data, the first principle component will always be pointing directly towards the cluster instead of capturing the <strong>actual</strong> variance.</p>
+          Centering the data cloud around the origin (0,0) lets PCA capture its internal variance rather than its location. Imagine a cluster centred at (100,100). If we calculate components from the raw, uncentred coordinates, PC1 can be dominated by the direction from the origin to the cluster. Standard PCA avoids this by subtracting the mean first. Use the graph below to compare both directions.</p>
+        <div class="pca-centering-demo" aria-labelledby="pca-centering-heading">
+          <div class="pca-centering-intro">
+            <p class="eyebrow">Interactive comparison</p>
+            <h3 id="pca-centering-heading">Position versus spread</h3>
+            <p>Move the cluster along the diagonal and compare PC1 from raw coordinates with PC1 after centering.</p>
+          </div>
+          <svg class="pca-centering-chart" id="pca-centering-chart" viewBox="0 0 500 430" role="img" aria-labelledby="pca-centering-chart-title pca-centering-chart-desc">
+            <title id="pca-centering-chart-title">How centering changes the principal component direction</title>
+            <desc id="pca-centering-chart-desc">A narrow diagonal point cloud with one principal component arrow. As the cloud moves to the origin, the arrow turns rust and follows the cloud’s spread.</desc>
+            <defs>
+              <marker id="pca-centering-raw-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L9 4.5L0 9Z" fill="#1F5FC9"/></marker>
+              <marker id="pca-centering-centered-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L9 4.5L0 9Z" fill="#BC4639"/></marker>
+              <clipPath id="pca-centering-plot-clip"><rect x="52" y="34" width="360" height="360"/></clipPath>
+            </defs>
+            <rect x="52" y="34" width="360" height="360" rx="8" fill="#FFFCFA"/>
+            <g class="pca-centering-grid" aria-hidden="true">
+              <path d="M106.5 34V394M161 34V394M215.5 34V394M270 34V394M324.5 34V394M379 34V394M52 339.5H412M52 285H412M52 230.5H412M52 176H412M52 121.5H412M52 67H412"/>
+              <path class="pca-centering-origin-axes" d="M106.5 34V394M52 339.5H412"/>
+            </g>
+            <g class="pca-centering-ticks" aria-hidden="true">
+              <text x="106.5" y="412">0</text><text x="215.5" y="412">50</text><text x="324.5" y="412">100</text>
+              <text x="42" y="343">0</text><text x="36" y="233">50</text><text x="30" y="124">100</text>
+              <text x="232" y="428">Feature 1</text><text transform="translate(12 215) rotate(-90)">Feature 2</text>
+            </g>
+            <g clip-path="url(#pca-centering-plot-clip)">
+              <line id="pca-centering-pc1" class="pca-centering-pc1" x1="106.5" y1="339.5" x2="300" y2="146" marker-end="url(#pca-centering-raw-arrow)"/>
+              <g id="pca-centering-points" class="pca-centering-points" aria-hidden="true"></g>
+              <circle id="pca-centering-centroid-ring" class="pca-centering-centroid-ring" cx="324.5" cy="121.5" r="8"/>
+            </g>
+            <circle class="pca-centering-origin-dot" cx="106.5" cy="339.5" r="4" aria-hidden="true"/>
+          </svg>
+          <div class="pca-centering-legend" aria-label="Graph legend">
+            <span><i class="pca-centering-key" id="pca-centering-key"></i><span id="pca-centering-key-label">PC1 · raw coordinates</span></span>
+            <span><i class="pca-centering-key pca-centering-key-point"></i>Data cloud</span>
+          </div>
+          <div class="pca-centering-control">
+            <label for="pca-centering-offset">Cluster centre <output id="pca-centering-offset-value" for="pca-centering-offset">(100, 100)</output></label>
+            <input id="pca-centering-offset" type="range" min="0" max="110" value="100" step="1" aria-describedby="pca-centering-help">
+            <div class="pca-centering-range-ends" aria-hidden="true"><span>At origin</span><span>Offset from origin</span></div>
+            <p id="pca-centering-help" class="pca-centering-insight" aria-live="polite">With the mean left in, raw-coordinate PC1 is pulled toward the cloud’s offset. Move the cloud to (0, 0) to see its variance direction.</p>
+          </div>
+        </div>
         <h2>Finding the <span>Eigenvalues</span> and <span>Eigenvectors</span></h2>
         <h2>Checking the <span>Score</span>board</h2>
         <h2>Back to our own <span>Dimension</span>!</h2>
