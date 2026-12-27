@@ -216,16 +216,22 @@
           \end{bmatrix}
           \]
         </div>
-        <h2>Whats the <span>Correlation</span>?</h2>
+        <h2>Whats the <span>Covariance</span>?</h2>
         <p>
-          A correlation matrix shows each variable's individual variance as well as the variance in relation to the other variables. 
-          Using the newly centered data from the previous section we can find its correlation matrix!
+          A covariance matrix shows each variable's individual variance as well as the variance in relation to the other variables. Using the newly centered data from the previous section we can find its covariance matrix!
         </p>
         <div class="math-display">
           \[
-          \Sigma = \mathbf{X}_c^T \mathbf{X}_c
+          \mathbf{S} = \frac{1}{n-1}\mathbf{X}_c^T\mathbf{X}_c =
+          \begin{bmatrix}
+          178.92 & 226.92 \\
+          226.92 & 296.92
+          \end{bmatrix}
           \]
         </div>
+        <p>
+          Multiplying a matrix \(\mathbf{X}_c\) by its transpose \(\mathbf{X}_c^T\) gives us a square matrix. This square matrix is the covariance matrix! The diagonal is the variation of the individual variable, while the off-diagonal is the variation between the two variables in covariance with each other.
+        </p>
 
         <h2>Finding the <span>Eigenvalues</span> and <span>Eigenvectors</span></h2>
         <h2>Checking the <span>Score</span>board</h2>
