@@ -1,0 +1,84 @@
+.bias-variance-panel {
+  width: min(100%, 58rem);
+  margin: 1.5rem auto 4rem;
+  padding: clamp(.8rem, 3vw, 1.5rem);
+  background: rgb(255 252 250 / 82%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.bias-variance-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bv-plot-bg { fill: #fffaf7; }
+.bv-grid path { fill: none; stroke: #e7c7c1; stroke-width: 1.5; }
+.bv-grid .bv-axes { stroke: #5c2018; stroke-width: 2.5; }
+.bv-grid text { fill: #64504c; font: 15px Ubuntu, sans-serif; }
+.bv-grid .bv-x-label,
+.bv-grid .bv-y-label { fill: #37231f; font-size: 17px; font-weight: 700; }
+
+.bv-curve {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.bv-bias { stroke: #bc4639; }
+.bv-variance { stroke: #1f5fc9; }
+.bv-curve-label { font: 700 19px Ubuntu, sans-serif; }
+.bv-bias-label { fill: #bc4639; }
+.bv-variance-label { fill: #1f5fc9; }
+.bv-cursor { stroke: #5c2018; stroke-width: 2; stroke-dasharray: 5 6; opacity: .62; }
+.bv-point { stroke: #fffaf7; stroke-width: 3; }
+.bv-point-bias { fill: #bc4639; }
+.bv-point-variance { fill: #1f5fc9; }
+
+.bv-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: .2rem 0 1.25rem;
+  color: var(--color-text-muted);
+  font-size: .9rem;
+}
+
+.bv-legend span { display: inline-flex; align-items: center; gap: .45rem; }
+.bv-key { width: 1.1rem; height: .22rem; border-radius: 99px; }
+.bv-key-bias { background: #bc4639; }
+.bv-key-variance { background: #1f5fc9; }
+
+.bv-control {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+#bv-complexity { display: block; width: 100%; margin: .9rem 0 .25rem; accent-color: var(--color-accent); }
+#bv-complexity:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 4px; }
+
+.bv-range-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .bias-variance-panel { padding: .65rem; }
+  .bv-grid text { font-size: 13px; }
+  .bv-grid .bv-x-label,
+  .bv-grid .bv-y-label { font-size: 14px; }
+  .bv-curve-label { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

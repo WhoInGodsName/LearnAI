@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F3E0DC">
+    <meta name="description" content="Interactive graph of the bias–variance tradeoff.">
+    <title>Bias–Variance Tradeoff — TrialsAndErrors.Academy</title>
+    <link rel="stylesheet" href="../../style/styles.css">
+    <link rel="stylesheet" href="../../style/linearRegression.css">
+    <link rel="stylesheet" href="../../style/biasVarianceTradeoff.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <script src="../../nav.js" defer></script>
+    <script src="../../ML/biasVarianceTradeoff.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="../../index.html" aria-label="Trials and Errors Academy home">Trials<span>and</span><span class="logo-glitch" data-text="Errors">Errors</span>.academy</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <svg class="nav-icon nav-icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="nav-icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="../../index.html#home">Home</a>
+        <a href="../../explore.html" aria-current="page">Explore</a>
+        <a href="../Misc/books.html">Books</a>
+        <a href="../Misc/ai-safety.html">AI Safety</a>
+        <a href="../Misc/about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="regression-main bias-variance-main">
+      <a class="back-link" href="../../explore.html#classical-ml-section">← Back to explore</a>
+      <h1>Bias–Variance Tradeoff</h1>
+      <section class="bias-variance-panel" aria-label="Interactive bias and variance graph">
+        <svg class="bias-variance-chart" viewBox="0 0 760 500" role="img" aria-labelledby="bv-chart-title bv-chart-desc">
+          <title id="bv-chart-title">Bias and variance versus model complexity</title>
+          <desc id="bv-chart-desc">Bias decreases and variance increases as model complexity increases. Use the slider to move along both curves.</desc>
+          <rect class="bv-plot-bg" x="88" y="45" width="620" height="340" rx="12"/>
+          <g class="bv-grid" aria-hidden="true">
+            <path d="M88 130H708M88 215H708M88 300H708M243 45V385M398 45V385M553 45V385"/>
+            <path class="bv-axes" d="M88 45V385H708"/>
+            <text x="72" y="390" text-anchor="end">0</text><text x="72" y="220" text-anchor="end">0.5</text><text x="72" y="52" text-anchor="end">1</text>
+            <text x="88" y="414" text-anchor="middle">Low</text><text x="708" y="414" text-anchor="middle">High</text>
+            <text class="bv-y-label" x="27" y="215" text-anchor="middle" transform="rotate(-90 27 215)">Relative error</text>
+            <text class="bv-x-label" x="398" y="454" text-anchor="middle">Model complexity</text>
+          </g>
+          <path class="bv-curve bv-bias" id="bv-bias-curve"/>
+          <path class="bv-curve bv-variance" id="bv-variance-curve"/>
+          <text class="bv-curve-label bv-bias-label" x="584" y="350">Bias</text>
+          <text class="bv-curve-label bv-variance-label" x="584" y="73">Variance</text>
+          <line class="bv-cursor" id="bv-cursor" x1="398" y1="45" x2="398" y2="385" aria-hidden="true"/>
+          <circle class="bv-point bv-point-bias" id="bv-point-bias" cx="398" cy="0" r="8" aria-hidden="true"/>
+          <circle class="bv-point bv-point-variance" id="bv-point-variance" cx="398" cy="0" r="8" aria-hidden="true"/>
+        </svg>
+        <div class="bv-legend" aria-label="Graph legend"><span><i class="bv-key bv-key-bias"></i>Bias</span><span><i class="bv-key bv-key-variance"></i>Variance</span></div>
+        <label class="bv-control" for="bv-complexity">Model complexity</label>
+        <input id="bv-complexity" type="range" min="0" max="100" value="50" step="1" aria-label="Model complexity">
+        <div class="bv-range-ends" aria-hidden="true"><span>Simple</span><span>Complex</span></div>
+      </section>
+    </main>
+  </body>
+</html>
