@@ -121,7 +121,40 @@
           </div>
           <pre class="nb-code-frame">
             <code class="language-python">
-            #adding some code here
+points = [(1, 1), (1, 2), (2, 1), (8, 8), (8, 9), (9, 8)]
+centres = [(1, 1), (8, 8)]
+
+# Repeat: assign each point, then move each centre to its group's average.
+for step in range(5):
+    clusters = [[], []]
+
+    for point in points:
+        distances = []
+
+        for centre in centres:
+            x_difference = point[0] - centre[0]
+            y_difference = point[1] - centre[1]
+            distance = x_difference ** 2 + y_difference ** 2
+            distances.append(distance)
+
+        closest_centre = distances.index(min(distances))
+        clusters[closest_centre].append(point)
+
+    for i in range(2):
+        x_total = 0
+        y_total = 0
+
+        for point in clusters[i]:
+            x_total += point[0]
+            y_total += point[1]
+
+        centres[i] = (
+            x_total / len(clusters[i]),
+            y_total / len(clusters[i])
+        )
+
+for i in range(2):
+    print("Cluster", i + 1, ":", clusters[i])
             </code>
           </pre>
       </div>
